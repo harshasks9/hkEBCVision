@@ -4,7 +4,9 @@ An always-current Executive Briefing Center deck in three time horizons, rebuilt
 single narrative source and tracked with an auditable history.
 
 ```
-decks/                 compiled output (never edit by hand; recompile from narrative/)
+decks/                 compiled output (never edit by hand; run scripts/compile_decks.py)
+  src/slides.md        the slide library: every slide once, with its infographic spec and speaker script
+  src/tracks.json      which library slides each track uses, and the slide caps
   ebc-15min.md         8–10 slides  · strategic framing, one takeaway per pillar
   ebc-30min.md         15–18 slides · 4 pillars + execution vectors + differentiators
   ebc-60min.md         28–32 slides · architecture, proof points, ecosystem bets
@@ -15,7 +17,10 @@ intel/
   sources.yaml         where the daily run looks for news
   signal-log.jsonl     every item considered, its score and the keep/hold/discard decision
 history/CHANGELOG.md   executive-narrative changelog (newest first)
-scripts/check_caps.py  enforces slide caps per track
+scripts/compile_decks.py  builds the three tracks from the library and enforces caps
+scripts/check_caps.py  re-checks slide caps on the compiled decks
+scripts/build_preview.py  renders preview/template.html (keynote stage + infographics) to one HTML file
+narrative/context/style.md  the presentation voice, act structure, signature lines and viz grammar
 ```
 
 ## Conventions
@@ -32,5 +37,6 @@ scripts/check_caps.py  enforces slide caps per track
 1. Ingest from `intel/sources.yaml` since last run date in CHANGELOG.
 2. Score (Impact 1–5, Pillar Fit, Shelf Life) and append every decision to `intel/signal-log.jsonl`.
 3. Patch only the affected `narrative/` files; retire to respect budgets.
-4. Recompile the three decks; run `python3 scripts/check_caps.py`.
+4. Edit `decks/src/slides.md` only where a proof point changed; run `python3 scripts/compile_decks.py`,
+   then `python3 scripts/build_preview.py <out.html>` and republish the preview.
 5. Prepend to `history/CHANGELOG.md`; commit `chore(ebc): YYYY-MM-DD - <top signal summary>`.

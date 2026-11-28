@@ -1,11 +1,13 @@
 ---
 pillar: P2
 title: Agents Becoming Employees
-updated: 2026-11-28
+updated: 2026-11-28 (v0.2.0)
 budget: 5 live proof points
 ---
 
 # P2 · Agents Becoming Employees
+
+**Signature line (keynote):** "Hire your agents the way you hire your people."
 
 **One-line takeaway (15-min):** Treat every agent like a new hire: it gets an identity, a badge with scoped
 access, a manager, a performance review and an exit interview, and Google runs that lifecycle as platform.

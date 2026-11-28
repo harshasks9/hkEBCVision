@@ -1,11 +1,13 @@
 ---
 pillar: P1
 title: Employees Becoming More Productive
-updated: 2026-11-28
+updated: 2026-11-28 (v0.2.0)
 budget: 5 live proof points
 ---
 
 # P1 · Employees Becoming More Productive
+
+**Signature line (keynote):** "The best interface is the one you already use."
 
 **One-line takeaway (15-min):** AI stops being a tab you visit and becomes a colleague inside the tools your
 people already live in, and the same intelligence is callable from any surface you build.

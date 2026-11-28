@@ -1,320 +1,451 @@
 ---
 track: 60-min · Deep-dive workshop
-version: 2026-11-28
-slides: 30 (cap 28–32)
-compiled_from: narrative/pillars/*, narrative/context/*
+version: 2026-11-28 v0.2.0
+slides: 32 (cap 28–32)
+compiled_from: decks/src/slides.md via scripts/compile_decks.py (do not edit by hand)
 ---
+<!-- id: open-title | layout: title | pillar: none -->
+### Executive Briefing · Google Cloud · 28 November 2026
+# The agentic enterprise.
+From AI pilots to an AI workforce.
 
-# From AI pilots to an AI workforce
-### Deep-dive workshop · Google Cloud · 28 November 2026
-
-Note: ⚠ Audience assumed architects, CISO and data leaders alongside the CIO (assumptions.md).
-
+Note: Walk on in silence and let the title sit for three seconds. Then: "A year ago, every company in this room had an AI pilot. Next year, every company in this room will have an AI workforce. Today is about the difference between those two sentences."
 ---
+<!-- id: open-leverage | layout: full | pillar: none -->
+### Act I · The shift
+# Every era gets a new kind of leverage. This one can act on its own.
 
-## How we'll use the hour
-
-1. The frame: 4 pillars (5 min)
-2. Pillars 1–3 in depth, with architecture (30 min)
-3. Pillar 4: cost, risk, accuracy (10 min)
-4. The full Google stack and where it is going (10 min)
-5. Your 90-day path (5 min)
-
----
-
-## Three shifts, one set of guardrails
-
-1. **Employees** get a colleague inside every tool
-2. **Agents** join the org chart
-3. **Workflows** run themselves
-4. …at the **lowest cost, lowest risk, highest accuracy**
-
----
-
-## Why now: November 2026
-
-- Gemini 4 Neon **GA** in Gemini Enterprise (Nov 18)
-- Agent Identity OAuth **GA** (Nov 13); Agent Gateway on GKE (Nov 12) and other clouds (Nov 11)
-- Agentic Data Cloud: BigQuery Graph, Spanner Omni, Iceberg federation **GA** (Nov 4)
-- Gemini Robotics 2.5 in Mercedes-Benz plants (Nov 10); Antigravity Remote Agents (Nov 6)
-
----
-
-## Reference architecture
-
-```
- Surfaces      Workspace (in-flow)  ·  your apps / portals / contact center (headless)
- Agents        Gemini agent · coworker agents · ADK custom agents · partner agents (A2A)
- Control       Agent Identity · Agent Registry · Agent Gateway · semantic policy · Model Armor
- Models        Gemini 4 (Argon/Carbon/Hydrogen/Neon) · Gemini 3.x Flash · Claude · 200+ Model Garden
- Context       Agentic Data Cloud: BigQuery · Spanner · AlloyDB · Knowledge Catalog · 80+ connectors
- Security      Wiz (multicloud posture) · Security Command Center · VPC-SC
- Compute       Ironwood TPU · GPUs · deferred tier
+```viz
+{"type":"steps","items":[
+ {"t":"Labor","s":"People who work for you","e":"Ancient"},
+ {"t":"Capital","s":"Money that works for you","e":"Industrial"},
+ {"t":"Code & media","s":"Copies at zero marginal cost","e":"Internet"},
+ {"t":"Agents","s":"Software that decides and acts, around the clock","e":"Now"}],"hi":3}
 ```
 
-Note: Walk top to bottom; each later slide zooms into one layer.
-
+Note: This is the Naval frame. "Labor needs permission. Capital needs permission. Code and media gave us permissionless leverage, but it still waited for a human to click. Agents don't wait. That's why this is not another IT cycle. It's a new kind of leverage, and leverage compounds for whoever deploys it first, safely."
 ---
+<!-- id: open-why-now | layout: full | pillar: none -->
+### Why now
+# November 2026: the month agents got a badge, a firewall and a model menu.
 
-## Pillar 1 · Employees: in-flow and headless
+```viz
+{"type":"timeline","start":"2026-11-01","end":"2026-11-30","items":[
+ {"d":"2026-11-04","t":"BigQuery Graph & Spanner Omni GA","p":"P3"},
+ {"d":"2026-11-06","t":"Antigravity Remote Agents","p":"P3"},
+ {"d":"2026-11-10","t":"Gemini Robotics 2.5","p":"stack"},
+ {"d":"2026-11-11","t":"Cross-cloud Agent Gateway","p":"P2"},
+ {"d":"2026-11-13","t":"Agent Identity OAuth GA","p":"P2"},
+ {"d":"2026-11-16","t":"Deferred tier GA: 50% off","p":"P4"},
+ {"d":"2026-11-18","t":"Gemini 4 Neon GA in Gemini Enterprise","p":"P1"},
+ {"d":"2026-11-19","t":"Microsoft 365 data store GA","p":"P1"}]}
+```
 
-| In-flow | Headless |
-|---|---|
-| Inside Gmail, Docs, Sheets, Slides, Chat, Calendar | Agent Platform APIs, MCP, A2A |
-| Zero new destination | Any surface you own |
-
-~90% of Fortune 100 on Gemini Enterprise · 100M+ seats sold (Q3 2026)
-
-Note: P1-03 [verify vs 10-Q].
-
+Note: Kurian's move: let the ship log make the argument. "Eight launches in four weeks, every one of them generally available or in customers' hands. This isn't a roadmap slide. This is what shipped this month." Sources: Gemini Enterprise and Agent Platform release notes, Google Cloud blog, DeepMind blog.
 ---
+<!-- id: open-shift-three | layout: full | pillar: none -->
+### The framework
+# Three shifts. One set of guardrails.
 
-## P1 · In-flow: the Gemini agent in Workspace
+```viz
+{"type":"pillars","cols":[
+ {"p":"P1","n":"1","t":"Employees become more productive","v":["In-flow experience","Headless experience"]},
+ {"p":"P2","n":"2","t":"Agents become employees","v":["Governance","Identity","Onboarding"]},
+ {"p":"P3","n":"3","t":"Workflows run themselves","v":["More intelligent","More autonomous","More automated"]}],
+ "base":{"p":"P4","n":"4","t":"Conditions of success","v":["Lowest cost","Lowest risk","Highest accuracy"]}}
+```
 
-- Announced Oct 8 at Gemini at Work 2026
-- Works across mail, files, docs, sheets, slides, chat and calendar in one context
-- Orchestrates Gemini **and Claude** models; Smart Routing per task
-- Financial Services and Legal editions in preview; Government, Healthcare, Retail coming
-
-Note: P1-01. Reported as private preview; don't commit dates.
-
+Note: Jobs' rule of three, plus the floor everything stands on. "Three shifts are happening at the same time. Your people get a colleague. Agents join your org chart. Your workflows start running themselves. And none of it matters unless it's cheap, safe and right. That's the whole talk. Everything else is proof."
 ---
+<!-- id: open-scale | layout: full | pillar: stack -->
+### Momentum you can underwrite
+# This is not a science project. It's the fastest-scaling platform in enterprise software.
 
-## P1 · Coworker agents: a seat on the team
+```viz
+{"type":"stats","items":[
+ {"n":"1B+","l":"Gemini app monthly users","p":"P1","v":1},
+ {"n":"32B","l":"tokens processed per minute","p":"P3","v":1},
+ {"n":"~90%","l":"of the Fortune 100 use Gemini Enterprise","p":"P2","v":1,"pct":90},
+ {"n":"+103%","l":"Google Cloud revenue growth, Q3 2026","p":"P4","v":1}]}
+```
 
-- Their own Workspace **account, mailbox, calendar and directory entry**
-- Act under **their own identity**, so actions are attributable
-- Shared like a colleague: @-mention, delegate, review
-
-Note: P1-01 / P2-01 bridge. Good moment to preview Pillar 2.
-
+Note: Say each number, then pause. Don't explain them. "One billion people. Thirty-two billion tokens a minute. Nine out of ten of the Fortune 100. Cloud doubling year on year." Then: "Scale is how models get good and how costs come down. You inherit both." † Q3 2026 figures from earnings-call coverage; verify against the 10-Q before external use.
 ---
+<!-- id: p1-summary | layout: split | pillar: P1 -->
+### Pillar 1 · Employees become more productive
+# The best interface is the one you already use.
+In-flow where people work. Headless everywhere else. One agent, one governance model.
 
-## P1 · Headless: one agent, every surface
+```viz
+{"type":"dual","core":"Gemini agent","left":{"t":"In-flow","i":["Gmail","Docs","Sheets","Slides","Chat","Calendar","Drive"]},"right":{"t":"Headless","i":["Your portals","Contact center","Mobile apps","Agent Platform API","MCP · A2A"]}}
+```
 
-- Build once in Workflow Builder or ADK, call from any app
-- Canvas generates single-page HTML apps (GA, Nov 18)
-- MCP and A2A so your agents talk to tools and other vendors' agents
-
-Note: P1-05.
-
+Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somewhere else. A new tab is a new habit, and habits are expensive. So we put the intelligence in the thread, the doc, the meeting, and expose the exact same agent as an API for every surface you build." Proof: Gemini agent announced Oct 8 at Gemini at Work 2026.
 ---
+<!-- id: p1-agent | layout: split | pillar: P1 -->
+### P1 · In-flow
+# Not a chatbot in the corner. A colleague in the thread.
+- Works across all of Workspace in one context
+- Coworker agents get their **own account, mailbox, calendar and directory entry**
+- Orchestrates **Gemini and Claude** with Smart Routing
+- Financial Services and Legal editions in preview
 
-## P1 · Grounded across your estate
+```viz
+{"type":"hub","p":"P1","core":"Gemini agent","sub":"one context","i":[{"t":"Gmail"},{"t":"Docs"},{"t":"Sheets"},{"t":"Slides"},{"t":"Chat"},{"t":"Calendar"},{"t":"Drive"},{"t":"Meet"}]}
+```
 
-- **Microsoft 365** GA: SharePoint, OneDrive, Outlook, Teams, Entra users and groups (Nov 19)
-- **~80+** third-party data stores GA (Nov 20); **Salesforce** federated GA (Nov 3)
-- GCC supported; GCC High / DoD with your own Entra app
-
-Note: P1-04. ⚠ Assumes M365-heavy customer.
-
+Note: "The agent sees what you see, across mail, files and calendar, so you never copy-paste context again. And when an agent becomes a coworker, it gets what every coworker gets: a name, a mailbox, a calendar and a line in the directory." Status: reported as private preview; do not commit to GA dates. Source: Google Cloud blog, Gemini at Work 2026 (Oct 8).
 ---
+<!-- id: p1-estate | layout: split | pillar: P1 -->
+### P1 · Grounded in your whole estate
+# You don't move your content to the AI. The AI comes to your content.
+- **Microsoft 365** data store GA: SharePoint, OneDrive, Outlook, Teams, Entra (Nov 19)
+- **Salesforce** federated store GA (Nov 3)
+- About **82** third-party data stores moved to GA (Nov 20)
 
-## Pillar 2 · Agents become employees
+```viz
+{"type":"units","n":82,"label":"third-party data stores now GA in Gemini Enterprise","hi":[{"k":0,"t":"Microsoft 365"},{"k":1,"t":"Salesforce"},{"k":2,"t":"SharePoint"},{"k":3,"t":"ServiceNow"}],"p":"P1"}
+```
 
-**Hire → badge → manage → review → offboard**
-
-| Onboarding | Identity | Governance |
-|---|---|---|
-| Sandbox, grounding, role scope, readiness evals | Attested identity, scoped OAuth | Gateway, registry, semantic policy, trace |
-
+Note: For an M365-heavy customer, this is the objection-killer. "You're a Microsoft shop? Good. So is our agent. SharePoint, OneDrive, Outlook, Teams and Entra groups, GA as of last week, with GCC support." ⚠ ServiceNow is shown as one example of the ~82; confirm it's on the GA list for this customer's connectors before naming it aloud. Source: Gemini Enterprise release notes, Nov 3, 19 and 20.
 ---
+<!-- id: p1-headless | layout: full | pillar: P1 -->
+### P1 · Headless
+# Build the agent once. Call it from anywhere.
 
-## P2 · Agent Identity
+```viz
+{"type":"flow","lanes":[
+ {"t":"Build","i":["Workflow Builder","Agent Development Kit","Canvas (HTML apps, GA)"]},
+ {"t":"Run & govern","i":["Gemini Enterprise Agent Platform","Agent Identity · Gateway · Registry"],"hi":1},
+ {"t":"Surface","i":["Workspace","Customer portal","Contact center","Mobile app","Partner agents via A2A"]}],"p":"P1"}
+```
 
-- Cryptographically attested identity per agent
-- **3-legged OAuth via the Agent Identity auth manager: GA** (Nov 13)
-- Agents call MCP servers, Google Cloud and third-party APIs *as the signed-in user*
-- Every action attributable to agent + human principal
-
-Note: P2-01. Gemini Enterprise release notes.
-
+Note: "In-flow wins the employee. Headless wins the enterprise. The same agent, with the same identity and the same guardrails, shows up in Workspace, your portal, your contact center, and inside a partner's agent over A2A. You build once and govern once."
 ---
+<!-- id: p2-lifecycle | layout: full | pillar: P2 -->
+### Pillar 2 · Agents become employees
+# Hire your agents the way you hire your people.
 
-## P2 · Agent Gateway: the AI network firewall
+```viz
+{"type":"cycle","p":"P2","core":"The agent lifecycle","items":[
+ {"t":"Hire","s":"Agent Sandbox, own network boundary"},
+ {"t":"Badge","s":"Attested Agent Identity"},
+ {"t":"Onboard","s":"Grounding, role scope, readiness evals"},
+ {"t":"Manage","s":"Agent Gateway + semantic policy"},
+ {"t":"Review","s":"Per-agent traces, latency, errors"},
+ {"t":"Offboard","s":"Registry: revoke, retire, audit"}]}
+```
 
-- All agent traffic passes through one policy point
-- **GKE**: preview (Nov 12) · **EKS / AKS / OpenShift / bare metal**: limited preview, free (Nov 11)
-- VPC connectivity + static-IP egress for custom MCP servers: GA (Oct 27)
-- Logs and traces to Cloud Logging and Cloud Trace
-
-Note: P2-02. The cross-cloud gateway is the "we govern agents wherever they run" proof.
-
+Note: The HR metaphor is what makes this land with business leaders. "Nobody walks into your building without a badge. Nobody gets the keys to finance on day one. Everyone has a manager and a performance review, and when they leave, access goes with them. Your agents deserve exactly the same discipline, and now there's a platform that enforces it."
 ---
+<!-- id: p2-idcard | layout: split | pillar: P2 -->
+### P2 · Agent Identity
+# Every action has a name on it.
+Each agent carries a **cryptographically attested identity**. With 3-legged OAuth (GA, Nov 13) it acts **as the signed-in user**, never as a shared super-account.
 
-## P2 · Agent Registry: the system of record
+```viz
+{"type":"idcard","name":"Claims-Triage-Agent","role":"Coworker agent · Operations","fields":[["Identity","Attested · Agent Identity"],["Acts for","Signed-in user (3-legged OAuth)"],["Scope","claims.read · policy.read · email.draft"],["Reports to","ops-agents@ (registry owner)"],["Egress","Agent Gateway only"],["Status","Active · reviewed weekly"]],"footer":"Illustrative example"}
+```
 
-- One registry discovers agents across projects (cross-project governance, Nov 10)
-- Semantic governance policies with **user-intent matching** on by default
-- Custom denial messages; VPC Service Controls integration (preview)
-
-Note: P2-03. ⚠ AgentDojo 48.7% → 0.9% injection-success figure on hold until confirmed on a Google page (P2-04).
-
+Note: "The question every CISO asks is: when an agent does something, who did it? Now the answer is precise: this agent, on behalf of this person, with this scope, through this gateway." Source: Gemini Enterprise release notes, Nov 13 (Agent Identity auth manager, 3LO GA). The card is an illustrative example, not a customer artifact.
 ---
+<!-- id: p2-gateway | layout: full | pillar: P2 -->
+### P2 · Agent Governance
+# One checkpoint for every agent, on every cloud.
 
-## P2 · Onboarding and observability
+```viz
+{"type":"flow","lanes":[
+ {"t":"Agents run anywhere","i":["Google Cloud (Agent Runtime)","GKE · Preview","AWS EKS · Limited preview","Azure AKS · Limited preview","OpenShift / bare metal"]},
+ {"t":"Agent Gateway","i":["Identity check","Semantic policy & intent match","Model Armor","Logs + Cloud Trace"],"hi":1},
+ {"t":"Reach tools & data","i":["MCP servers (VPC, static IP · GA)","Google Cloud APIs","SaaS & third-party APIs","Other agents (A2A)"]}],"p":"P2"}
+```
 
-- **Agent Sandbox** with its own network boundary before production
-- Per-agent **latency and error** dashboards (GA); inference request logging (GA)
-- Cloud Trace on Agent Gateway (preview)
-- Readiness evals via the Agent Platform evaluation service
-
-Note: P2-05. ⚠ Need a customer onboarding story.
-
+Note: "Governance in a prompt is a suggestion. Governance in the network path is a law. Every agent call goes through one gateway, and that now includes agents running on AWS and Azure." Status: GKE preview Nov 12; cross-cloud limited preview Nov 11, free during preview; VPC + static IP for MCP GA Oct 27. Source: Agent Platform release notes.
 ---
+<!-- id: p2-registry | layout: split | pillar: P2 -->
+### P2 · Agent Registry
+# You can't govern what you can't count.
+One registry in a management project discovers every agent across member projects (Nov 10). Semantic policies match **user intent**, on by default.
 
-## Pillar 3 · Workflows that run themselves
+```viz
+{"type":"hier","p":"P2","root":{"t":"Management project","s":"Agent Registry · policies · audit"},"kids":[
+ {"t":"Finance project","i":["Close agent","AP agent"]},
+ {"t":"Ops project","i":["Claims agent","Scheduling agent"]},
+ {"t":"Sales project","i":["Quote agent","Renewal agent"]}]}
+```
 
-| More intelligent | More autonomous | More automated |
-|---|---|---|
-| Frontier models, tool calling, routing | Grounded at the data layer | Event + semantic triggers |
-
+Note: "The first governance question isn't 'is this agent safe?' It's 'how many agents do we have?' Most companies can't answer that today. The registry answers it across every project." ⚠ The reported AgentDojo result (prompt-injection success cut from 48.7% to 0.9%) is still on hold; don't quote it until it's confirmed on a Google page.
 ---
+<!-- id: p2-observe | layout: split | pillar: P2 -->
+### P2 · Onboarding & observability
+# Trust is a dashboard, not a feeling.
+What's shipped for watching the agent workforce, with status and date.
 
-## P3 · More intelligent: the Gemini 4 family
+```viz
+{"type":"board","p":"P2","rows":[
+ {"t":"Per-agent latency & error views","st":"GA","d":"Sep 3"},
+ {"t":"Inference request metadata logging","st":"GA","d":"Oct 30"},
+ {"t":"VPC + static IP egress for MCP","st":"GA","d":"Oct 27"},
+ {"t":"Agent Identity 3-legged OAuth","st":"GA","d":"Nov 13"},
+ {"t":"Cross-project governance","st":"New","d":"Nov 10"},
+ {"t":"Agent Gateway on GKE","st":"Preview","d":"Nov 12"},
+ {"t":"Cross-cloud Agent Gateway","st":"Limited","d":"Nov 11"},
+ {"t":"Cloud Trace on Agent Gateway","st":"Preview","d":"Sep 30"}]}
+```
 
-| Model | Status | Positioning (reported) |
-|---|---|---|
-| Argon | Limited preview (Sep 30) | Frontier; leads agentic robotics evals |
-| Carbon | Available (Oct) | $4 / $20 per 1M tokens after promo |
-| Hydrogen | Nov | Reported to outscore Argon on some tests |
-| Neon | **GA in Gemini Enterprise** (Nov 18) | 1M context, ~110 tok/s, $3 / $15 |
-
-Note: P3-01. ⚠ Ordering and specs from secondary reporting; confirm before quoting benchmarks.
-
+Note: "Onboarding an agent should look like onboarding a person: a sandbox, a probation period, metrics, then promotion to production." ⚠ Readiness-evals story still needs a customer example. Sources: Agent Platform and Gemini Enterprise release notes.
 ---
+<!-- id: p3-summary | layout: full | pillar: P3 -->
+### Pillar 3 · Workflows run themselves
+# The right model. Your context. Triggered by meaning.
 
-## P3 · More autonomous: the Agentic Data Cloud
+```viz
+{"type":"columns","p":"P3","cols":[
+ {"t":"More intelligent","big":"4","bigl":"Gemini 4 models in ~8 weeks","i":["Frontier reasoning","Reliable tool calling","Smart Routing per task"]},
+ {"t":"More autonomous","big":"0","bigl":"ETL to graph your data (BigQuery Graph)","i":["Intelligence at the data layer","Semantic models in Knowledge Catalog","Federation, not migration"]},
+ {"t":"More automated","big":"50%","bigl":"off agent jobs that can wait","i":["Event and intent triggers","Deferred tier GA","Always-on remote agents"]}]}
+```
 
-- **BigQuery Graph GA**: petabyte-scale graph analytics on existing tables, zero ETL
-- **Spanner Omni GA** · **Iceberg federation GA** (Databricks Unity, Snowflake Horizon, AWS Glue)
-- **Data Agent Kit GA**: data agents in VS Code, Claude Code, Antigravity via MCP
-- Customers: PayPal, Siemens, Telus, Vodafone, Walmart
-
-Note: P3-02. Google Cloud blog 2026-11-04.
-
+Note: "Intelligence without context is a smart stranger. Context without automation is a smart assistant waiting for instructions. You need all three: the right model for each step, grounded in your data, kicked off by what happens in your business, not by a clock."
 ---
+<!-- id: p3-models | layout: full | pillar: P3 -->
+### P3 · More intelligent
+# Don't pick a model. Pick a router.
 
-## P3 · Semantics make agents accurate
+```viz
+{"type":"router","p":"P3","in":"Every task","mid":"Smart Routing","out":[
+ {"t":"Gemini 4 Neon","s":"GA in Gemini Enterprise · 1M context · ~110 tok/s · $3 / $15","hi":1},
+ {"t":"Gemini 4 Carbon","s":"Available Oct · $4 / $20 after promo"},
+ {"t":"Gemini 4 Argon","s":"Limited preview · frontier, agentic robotics"},
+ {"t":"Gemini 3.x Flash","s":"High-volume, low-latency steps"},
+ {"t":"Claude & 200+ models","s":"Model Garden, same governance"}]}
+```
 
-- Knowledge Catalog semantic models **GA** across BigQuery, LookML, Databricks, Snowflake, dbt, SAP
-- Google-internal: **~4x** agent accuracy, **up to 75%** fewer tokens, **up to 33%** lower latency
-- Self-learning enrichment in preview
-
-Note: P4-04 / D4-02. Vendor benchmark; label it as such.
-
+Note: "The winning architecture isn't one giant model. It's a router that sends each step to the cheapest model that gets it right. Google shipped four Gemini 4 models in about eight weeks, and the Gemini agent already routes across Gemini and Claude." Prices are per 1M input/output tokens as reported by The Decoder (Nov 19). ⚠ Flagship ordering (Hydrogen vs Argon) is unconfirmed, so don't rank them aloud.
 ---
+<!-- id: p3-data | layout: split | pillar: P3 -->
+### P3 · More autonomous
+# Agents get smart where your data lives.
+Agentic Data Cloud update, Nov 4. All **GA**: BigQuery Graph · Spanner Omni · Iceberg federation with Databricks, Snowflake, AWS Glue · Data Agent Kit.
 
-## P3 · More automated: beyond the cron job
+```viz
+{"type":"hub","p":"P3","core":"Your data, in place","sub":"no migration","i":[{"t":"BigQuery Graph"},{"t":"Spanner Omni"},{"t":"Knowledge Catalog"},{"t":"Iceberg: Databricks"},{"t":"Iceberg: Snowflake"},{"t":"AWS Glue"},{"t":"Data Agent Kit"},{"t":"AlloyDB for agents"}]}
+```
 
-- Event- and intent-driven agent execution on Agent Platform
-- **Deferred tier GA** (Nov 16): 50% off, queued off-peak; 24h target, 7-day state
+Note: "Every vendor will tell you their model is smart. The question is whether it understands *your* business: your customers, your products, your definitions of revenue. That understanding lives in the data layer, so that's where we put the intelligence." Named customers: PayPal, Siemens, Telus, Vodafone, Walmart. Source: Google Cloud blog, Nov 4.
+---
+<!-- id: p3-semantics | layout: split | pillar: P3 -->
+### P3 · Semantics
+# Meaning beats more tokens.
+Knowledge Catalog semantic models (GA) teach agents your business definitions, across BigQuery, LookML, Databricks, Snowflake, dbt and SAP.
+
+```viz
+{"type":"compare","p":"P3","a":"Without semantics","b":"With Knowledge Catalog","items":[
+ {"l":"Agent accuracy","a":1,"b":4,"fa":"1×","fb":"~4×","max":4},
+ {"l":"Tokens per answer","a":100,"b":25,"fa":"100","fb":"25","max":100},
+ {"l":"Latency","a":100,"b":67,"fa":"100","fb":"67","max":100}],"foot":"Google internal benchmark, Nov 2026. Indexed to 100 without semantics."}
+```
+
+Note: "Four times more accurate, using a quarter of the tokens. That's the whole economics of enterprise AI in one sentence: meaning is cheaper than brute force." Always say "Google's internal benchmark".
+---
+<!-- id: p3-automate | layout: split | pillar: P3 -->
+### P3 · More automated
+# Stop scheduling work. Start subscribing to events.
+- **Deferred tier GA** (Nov 16): 50% off agent jobs queued for off-peak; 24-hour target, 7-day state
 - Antigravity **Automations**: scheduled, always-on, paused (Nov 6)
-- Remote Agents keep running in the cloud with the laptop closed
+- **Remote Agents** keep working with the laptop closed
 
-Note: P3-03, D7-01.
+```viz
+{"type":"steps","p":"P3","items":[
+ {"t":"If-this-then-that","s":"Brittle rules","e":"Then"},
+ {"t":"Schedules","s":"Runs at 2 a.m. whether needed or not","e":"Then"},
+ {"t":"Events","s":"Runs when something happens","e":"Now"},
+ {"t":"Intent","s":"Runs when something matters","e":"Next"}],"hi":3}
+```
 
+Note: "A cron job is a guess about when work will matter. An event is a fact. Intent is judgment. We're moving workflows from guesses to judgment, and pricing the patient work at half price." ⚠ No dedicated semantic-trigger launch yet; describe it as direction, not a shipped feature.
 ---
+<!-- id: p3-open | layout: split | pillar: P3 -->
+### P3 · Open by design
+# Your agents will work with agents you didn't build.
+- Cross-cloud interconnect for AWS and Azure, **zero variable egress** (GA)
+- talabat (Delivery Hero) cut data-movement cost **~40%** federating S3 Iceberg into BigQuery
 
-## P3 · Open and cross-cloud by design
+```viz
+{"type":"stack","layers":[
+ {"t":"UCP","s":"Agentic commerce, discovery to checkout","p":"stack"},
+ {"t":"AP2","s":"Agent payments","p":"P4"},
+ {"t":"A2A","s":"Agent ↔ agent","p":"P2"},
+ {"t":"MCP","s":"Agent ↔ tools & data","p":"P3"}]}
+```
 
-- **A2A, MCP, AP2** for agent-to-agent and agent-to-tool flows
-- Cross-cloud interconnect + caching for AWS and Azure, **zero variable egress** (GA)
-- talabat (Delivery Hero): **~40%** lower data-movement cost federating S3 Iceberg into BigQuery
-
-Note: P3-04, P3-05. A2A Linux Foundation move [verify].
-
+Note: "Closed agents are the new data silos. The protocols underneath — MCP for tools, A2A for other agents, AP2 for payments, UCP for commerce — mean your agents can work with your suppliers' and customers' agents." ⚠ The A2A move to the Linux Foundation is unverified; leave it out.
 ---
+<!-- id: p4-triangle | layout: full | pillar: P4 -->
+### Pillar 4 · Conditions of success
+# Cheap. Safe. Right. Don't pick two.
 
-## Pillar 4 · Lowest cost
+```viz
+{"type":"triangle","items":[
+ {"t":"Lowest cost","i":["Own TPU silicon","Deferred tier: −50%","Per-agent spend caps"]},
+ {"t":"Lowest risk","i":["Wiz across every cloud","Agent Gateway + Sandbox","Attested identity"]},
+ {"t":"Highest accuracy","i":["Semantic grounding (~4×)","80+ GA data sources","Per-agent evals & traces"]}],"core":"Pillars 1–3 ship only inside this triangle"}
+```
 
-- **Ironwood TPU GA**: 4.6 PFLOPS/chip, 9,216-chip superpods; TPU 8t / 8i on 2nm previewed
-- BigQuery: queries **>40% faster**, processing cost **>50% lower** in a year
-- **Deferred tier**: 50% off · **real-time spend caps** pause an agent at its budget
-
-Note: P4-01. TPU 8i "80% better price-performance" is Google's claim.
-
+Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurate and expensive. The reason we don't make you choose is that we own the chip, the security graph and the data layer, the three things that decide cost, risk and accuracy."
 ---
+<!-- id: p4-cost | layout: split | pillar: P4 -->
+### P4 · Lowest cost
+# Own the silicon, own the cost curve.
+- **Ironwood TPU** GA since April: 4.6 PFLOPS per chip, 9,216-chip superpods
+- **TPU 8t / 8i** on 2nm previewed
+- **Real-time spend caps** pause an agent when it hits its budget
 
-## Pillar 4 · Lowest risk
+```viz
+{"type":"bars","p":"P4","items":[
+ {"l":"BigQuery query processing cost, past year","val":50,"f":"−50%+"},
+ {"l":"Deferred tier vs on-demand agent jobs","val":50,"f":"−50%"},
+ {"l":"Tokens per answer with semantics","val":75,"f":"−75%"},
+ {"l":"talabat data-movement cost","val":40,"f":"−40%"}],"max":100,"cap":"Reduction, %"}
+```
 
-- **Wiz** joined Google Cloud (closed Mar 11, 2026); still protects AWS, Azure, OCI
-- **>95%** of Wiz customers adopting AI features (Banorte, Jack Henry, AT&T)
-- Agent Gateway + Sandbox + Model Armor + VPC-SC = deterministic boundaries for agents
-- Gemini 4 Neon model card: indirect prompt-injection blocking on Gray-Swan [reported]
-
-Note: P4-02, P4-03. Skip the deal value (sources disagree).
-
+Note: "Every layer you don't own is a tax you pay on every token. We design the chip, the network, the data platform and the model together, and the savings show up on your bill." TPU 8i's "80% better price-performance" is Google's claim; attribute it if used.
 ---
+<!-- id: p4-risk | layout: split | pillar: P4 -->
+### P4 · Lowest risk
+# Defense in depth, for a workforce that never sleeps.
+- **Wiz** joined Google Cloud (closed Mar 11); still protects AWS, Azure and OCI
+- **>95%** of Wiz customers adopting its AI features (Banorte, Jack Henry, AT&T)
 
-## Pillar 4 · Highest accuracy
+```viz
+{"type":"rings","p":"P4","core":"Agent","items":[
+ {"t":"Wiz","s":"posture across every cloud"},
+ {"t":"Agent Gateway","s":"network path"},
+ {"t":"Agent Sandbox","s":"own boundary"},
+ {"t":"Model Armor","s":"prompt & response"},
+ {"t":"Agent Identity","s":"who, for whom"}]}
+```
 
-- Grounding in **semantics** (Knowledge Catalog), not just documents
-- **80+** GA enterprise data sources including Microsoft 365 and Salesforce
-- Continuous evals, per-agent quality dashboards and traceability
-
-Note: P4-04, P4-05. ⚠ Need a customer accuracy proof point.
-
+Note: "An agent is a new kind of insider. So you protect it the way you protect your crown jewels: in rings. Identity at the center, then the model shield, the sandbox, the gateway, and Wiz watching the whole estate, including the clouds that aren't ours." Skip the deal value; sources disagree ($32B vs $29.5B). The 95% figure comes from Q3 call coverage.
 ---
+<!-- id: p4-accuracy | layout: full | pillar: P4 -->
+### P4 · Highest accuracy
+# An answer you can't verify is an opinion.
 
-## The stack · GCP and TPUs (D1, D5)
+```viz
+{"type":"flow","lanes":[
+ {"t":"Ground","i":["80+ GA data stores","Microsoft 365 · Salesforce","BigQuery · Spanner"]},
+ {"t":"Understand","i":["Knowledge Catalog semantics","Business definitions"],"hi":1},
+ {"t":"Answer","i":["Right model via routing","Cited sources"]},
+ {"t":"Verify","i":["Per-agent evals","Inference logging (GA)","Cloud Trace"]}],"p":"P4"}
+```
 
-- Google Cloud Q3 2026: **$30.7B**, **+103%**, **36.2%** margin, **$560.8B** backlog
-- ~75% of Cloud customers use at least one AI product
-- ~100 TPU customers; Anthropic committed to up to **1M TPUs**
-
-Note: D1-01, D5-02. ⚠ Verify Q3 figures against the 10-Q.
-
+Note: "Accuracy isn't a model property. It's a system property: grounding, semantics, routing and continuous evaluation. We give you every step, instrumented." ⚠ Still need a customer accuracy proof point.
 ---
+<!-- id: stack-arch | layout: full | pillar: stack -->
+### Act III · The stack
+# Only a full stack can make all four pillars true at once.
 
-## The stack · DeepMind and Data (D3, D4)
+```viz
+{"type":"stack","layers":[
+ {"t":"Surfaces","s":"Workspace (in-flow) · your apps, portals, contact center (headless)","p":"P1"},
+ {"t":"Agents","s":"Gemini agent · coworker agents · ADK agents · partner agents (A2A)","p":"P1"},
+ {"t":"Control","s":"Agent Identity · Registry · Gateway · semantic policy · Model Armor","p":"P2"},
+ {"t":"Models","s":"Gemini 4 family · Gemini 3.x Flash · Claude · 200+ in Model Garden","p":"P3"},
+ {"t":"Context","s":"Agentic Data Cloud: BigQuery · Spanner · AlloyDB · Knowledge Catalog","p":"P3"},
+ {"t":"Security","s":"Wiz multicloud posture · Security Command Center · VPC-SC","p":"P4"},
+ {"t":"Compute","s":"Ironwood TPU · GPUs · deferred tier","p":"P4"}]}
+```
 
-- Four Gemini 4 models in ~8 weeks: research-to-product velocity
-- **~32B tokens/minute** across Google's models; ~500 customers past 1T tokens each
-- Data layer and models co-designed: Knowledge Catalog on by default in Gemini (preview)
-
-Note: D3-01, D3-02, D4-01.
-
+Note: Walk it bottom to top. "Each layer is a choice somebody else makes for you, unless you own it. We own all seven, so the cost, risk and accuracy decisions are made once, together, in your favor."
 ---
+<!-- id: stack-8 | layout: full | pillar: stack -->
+### Why Google
+# Eight advantages. One company.
 
-## The stack · Consumer scale and UCP (D6)
+```viz
+{"type":"grid8","items":[
+ {"id":"D1","t":"Google Cloud","s":"+103% growth, $560B+ backlog","p":"P4","g":"cloud","v":1},
+ {"id":"D2","t":"Wiz","s":"One security graph, every cloud","p":"P4","g":"shield"},
+ {"id":"D3","t":"DeepMind","s":"4 Gemini 4 models in ~8 weeks","p":"P3","g":"spark"},
+ {"id":"D4","t":"Data platform","s":"Intelligence where data lives","p":"P3","g":"db"},
+ {"id":"D5","t":"TPU","s":"Own silicon, own cost curve","p":"P4","g":"chip"},
+ {"id":"D6","t":"Consumer scale & UCP","s":"1B+ users harden the models","p":"P1","g":"cart","v":1},
+ {"id":"D7","t":"Antigravity","s":"Agents that build and ship","p":"P3","g":"code"},
+ {"id":"D8","t":"Physical AI","s":"Robots on production lines","p":"P3","g":"robot"}]}
+```
 
-- **Universal Commerce Protocol**: open standard for agentic commerce (Jan 2026)
-- Co-developed with Shopify, Etsy, Wayfair, Target, Walmart; Visa, Mastercard, Stripe, AmEx, Adyen endorse
-- Powers checkout in AI Mode and the Gemini app; built on A2A, AP2, MCP
-- **1B+** Gemini users harden the models enterprises get
-
-Note: D6-01, D6-02. ⚠ Later 2026 UCP expansions not verified.
-
+Note: "Others have some of these. Nobody else has all eight under one roof, and the compounding comes from them working together: consumer scale trains the models, the models run on our chips, the chips are secured by Wiz, and the data platform makes all of it accurate." In the 15-min track, stop here on D1 and D3, then go straight to the close.
 ---
+<!-- id: stack-cloud | layout: full | pillar: stack -->
+### D1 · D5 · Cloud and silicon
+# Growth you can underwrite, on silicon we design.
 
-## The stack · Antigravity harness (D7)
+```viz
+{"type":"stats","items":[
+ {"n":"$30.7B","l":"Google Cloud revenue, Q3 2026","p":"P1","v":1},
+ {"n":"36.2%","l":"Cloud operating margin (from 23.7%)","p":"P2","v":1},
+ {"n":"$560.8B","l":"Cloud backlog","p":"P3","v":1},
+ {"n":"4.6 PF","l":"per Ironwood TPU chip · 9,216-chip pods","p":"P4"}]}
+```
 
-- Antigravity 2.0 (May): multi-agent desktop app, CLI, SDK
-- v2.29 (Nov 6): **Remote Agents** from a GitHub repo or Drive folder; Voice Mode; Automations
-- Gemini Code Assist bundled entitlement ends **Mar 31, 2027**; Antigravity is the successor
-
-Note: D7-01, D7-02. Migration conversation for Code Assist customers.
-
+Note: "Durability matters when you're choosing who will run your agent workforce for the next decade. A $560 billion backlog is other enterprises voting with signed contracts." Also: about 100 TPU customers; Anthropic committed to up to 1M TPUs. † Verify all Q3 figures against the 10-Q.
 ---
+<!-- id: stack-ucp | layout: split | pillar: stack -->
+### D6 · Consumer bets
+# What works for a billion consumers gets hardened for the enterprise.
+**Universal Commerce Protocol** (Jan 2026): an open standard for agentic commerce from discovery to checkout, built on A2A, AP2 and MCP. It powers checkout in AI Mode and the Gemini app.
 
-## The stack · Physical AI (D8)
+```viz
+{"type":"hub","p":"stack","core":"UCP","sub":"open standard","i":[{"t":"Shopify"},{"t":"Walmart"},{"t":"Target"},{"t":"Etsy"},{"t":"Wayfair"},{"t":"Visa"},{"t":"Mastercard"},{"t":"Stripe"},{"t":"AmEx"},{"t":"Adyen"}]}
+```
 
-- **Gemini Robotics 2.5** (Nov 10): Google's most capable vision-language-action model
-- 200-task eval: **30–100%** higher success, **20–30%** faster
-- Apptronik Apollo 2 at Mercedes-Benz: **96%** kitting success
-- Open-sourced ASIMOV-Jailbreak safety benchmark; rolling out to robotics partners
-
-Note: D8-01, D8-02.
-
+Note: "When your customers' agents start shopping, they'll speak UCP. Co-developed with Shopify, Etsy, Wayfair, Target and Walmart; endorsed by Visa, Mastercard, Stripe, American Express, Adyen and more." ⚠ Expansions after January 2026 are not yet verified.
 ---
+<!-- id: stack-antigravity | layout: full | pillar: stack -->
+### D7 · Antigravity harness
+# Software that writes software, while you sleep.
 
-## Your 90-day path
+```viz
+{"type":"flow","lanes":[
+ {"t":"Start","i":["GitHub repo","Google Drive folder","Voice Mode prompt"]},
+ {"t":"Remote Agents","i":["Run in the cloud","Laptop closed, work continues"],"hi":1},
+ {"t":"Automate","i":["Scheduled","Always on","Paused"]},
+ {"t":"Ship","i":["Review from your phone","Merge"]}],"p":"P3"}
+```
 
-1. **Days 0–30**: one workflow, one agent, identity + gateway + spend cap
-2. **Days 31–60**: ground in your data layer; measure accuracy and cost per task
-3. **Days 61–90**: register, govern and scale to three more workflows
+Note: "Antigravity 2.0 shipped at I/O in May: desktop app, CLI and SDK. Version 2.29 on Nov 6 added Remote Agents, so the work keeps going after you close the lid." Commercial hook: the Gemini Code Assist entitlement bundled with Gemini Enterprise ends Mar 31, 2027, and Antigravity is the named successor. Every Code Assist customer needs a migration conversation.
+---
+<!-- id: physical | layout: split | pillar: stack -->
+### One more thing
+# Physical AI. Agents with hands.
+**Gemini Robotics 2.5** (Nov 10), Google's most capable vision-language-action model. Apptronik's Apollo 2 humanoid on **Mercedes-Benz** lines in Kecskemét and Sindelfingen.
 
-**Workshop outputs today:** target workflow · governance owner · data sources · success metric
+```viz
+{"type":"stats","cols":1,"items":[
+ {"n":"96%","l":"success on automotive kitting at Mercedes-Benz","p":"P3","pct":96},
+ {"n":"+30–100%","l":"higher task success across 200 tasks","p":"P1"},
+ {"n":"20–30%","l":"faster task completion","p":"P4"}]}
+```
 
-Note: ⚠ Tailor to account plan.
+Note: Jobs pause. Walk to center stage. "One more thing." Wait. "Everything we've talked about today happens on a screen. But most of the world's work doesn't." Then the numbers. Close with: "The same models that read your contracts are now sorting parts on a production line." Status: rolling out to robotics partners only; no general API.
+---
+<!-- id: close-path | layout: full | pillar: none -->
+### The path
+# Start with one workflow. Give it one agent with a badge. Measure it in 30 days.
+
+```viz
+{"type":"roadmap","items":[
+ {"t":"Days 0–30","h":"Hire one agent","i":["Pick one high-volume workflow","Agent Identity + Gateway + spend cap","Baseline cost and accuracy"]},
+ {"t":"Days 31–60","h":"Ground it","i":["Connect M365 / Salesforce / BigQuery","Add Knowledge Catalog semantics","Measure accuracy and cost per task"]},
+ {"t":"Days 61–90","h":"Scale it","i":["Register and govern","Three more workflows","Executive readout"]}]}
+```
+
+Note: "You don't need an AI strategy deck. You need one agent in production with a badge, a budget and a scorecard. Ninety days from now, you'll have a workforce plan instead of a pilot." ⚠ Tailor the ask to the account plan. Default: a 60-minute architecture workshop with IT, data and security.
+---
+<!-- id: close-line | layout: statement | pillar: none -->
+### Thank you
+# Play long games with long-term platforms.
+The agentic enterprise is a decade-long build. Choose the stack that will still be compounding in 2036.
+
+Note: End on Naval. Don't add a summary slide. Say: "Agents compound. So does the platform you put them on. Choose one that's playing the long game, and we'll play it with you." Then open for questions.

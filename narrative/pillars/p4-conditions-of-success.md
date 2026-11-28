@@ -1,11 +1,13 @@
 ---
 pillar: P4
 title: Conditions of Success (Enterprise Guardrails)
-updated: 2026-11-28
+updated: 2026-11-28 (v0.2.0)
 budget: 5 live proof points (at least one each for Cost, Risk, Accuracy)
 ---
 
 # P4 · Conditions of Success
+
+**Signature line (keynote):** "Cheap. Safe. Right. Don't pick two."
 
 **One-line takeaway (15-min):** Pillars 1–3 only count if they ship at the lowest cost, lowest risk and
 highest accuracy, and Google owns the chip, the security graph and the data layer that decide all three.

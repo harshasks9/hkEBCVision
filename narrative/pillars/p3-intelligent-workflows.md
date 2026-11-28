@@ -1,11 +1,13 @@
 ---
 pillar: P3
 title: Workflows Becoming More Intelligent, Autonomous & Automated
-updated: 2026-11-28
+updated: 2026-11-28 (v0.2.0)
 budget: 5 live proof points
 ---
 
 # P3 · Workflows Becoming More Intelligent, Autonomous & Automated
+
+**Signature line (keynote):** "The right model. Your context. Triggered by meaning."
 
 **One-line takeaway (15-min):** The right model for each step, grounded where your data already lives,
 triggered by meaning and events rather than a cron job.

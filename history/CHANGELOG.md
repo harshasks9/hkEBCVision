@@ -5,6 +5,40 @@ Why does it matter in a customer conversation?* Signal decisions for every run a
 
 ---
 
+## 2026-11-28 · v0.2.0 · Keynote pass: "The agentic enterprise"
+
+**Run type:** presentation-layer release, requested by Harsha. No new signals ingested (same day as v0.1.0),
+so every proof point, date and confidence tag is unchanged. What changed is the voice, the visuals and how the
+decks are built.
+
+**Slide caps kept.** "Super elaborate" is delivered through an infographic on almost every slide plus a
+full speaker script, not through more slides. Each track now fills its cap exactly: 15-min 9 → **10**,
+30-min 17 → **18**, 60-min 30 → **32**.
+
+### What landed
+| Change | Tracks | What it replaced | Why it matters in the room |
+|---|---|---|---|
+| Voice: Naval aphorism headline + Jobs one-idea reveal + Kurian proof underneath (`narrative/context/style.md`) | all | Descriptive headlines ("Pillar 1 · Employees…") | Every slide has a line an executive can repeat after the meeting |
+| Five-act arc: Shift → Pillars → Stack → "One more thing" (Physical AI) → Path | all | Linear pillar walk | Builds to a reveal and ends on a decision, not a summary |
+| 21 infographic types (steps, timeline, lifecycle loop, agent ID card, gateway flow, model router, semantic dumbbells, cost bars, defense rings, triangle, 8-tile grid, 30/60/90 chevrons…) | all | Text bullets and plain tables | The argument is visible before anyone reads |
+| Signature line per pillar, reused verbatim in every track | all | Different phrasing per track | Consistency across 15/30/60 and between presenters |
+| Single slide library (`decks/src/slides.md`) + `scripts/compile_decks.py` builds all three tracks | all | Three hand-written deck files | Surgical patches: fix a slide once, every track updates |
+| New slides: Leverage ladder, Why-now timeline, Agent ID card, Agent Registry, observability board, model router, semantics benchmark, protocol stack, defense rings, accuracy pipeline, UCP hub, Antigravity flow, closing line | 30/60 | Reference-architecture text block, "Momentum" bullets | Each pillar now has an architecture-grade visual for the deep dive |
+| Keynote preview: 1280×720 stage, real-slide filmstrip, speaker script, full-screen mode | n/a | Simple Markdown viewer | Rehearse it as it will be presented |
+
+### Retired from the decks (still in the narrative files)
+- 15-min "Momentum you can underwrite" stats slide. The numbers now appear inside the "Eight advantages" grid.
+- 60-min agenda slide, and the 30/60 "90-day path" text slide. Replaced by the roadmap chevron infographic.
+
+### Still open
+- † figures (Q3 2026 Alphabet numbers, Fortune 100 share) are flagged on-slide until checked against the 10-Q.
+- The "Claims-Triage-Agent" ID card and the ServiceNow example in the connectors grid are illustrative.
+- Audience, industry and emphasis guesses in `assumptions.md` are unconfirmed.
+
+**Commit:** `chore(ebc): 2026-11-28 - keynote pass; infographics, five-act arc, single slide library`
+
+---
+
 ## 2026-11-28 · v0.1.0 · Baseline: "From AI pilots to an AI workforce"
 
 **Run type:** initial build (no prior version to replace).

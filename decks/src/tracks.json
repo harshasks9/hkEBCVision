@@ -1,0 +1,19 @@
+{
+  "ebc-15min.md": {"label": "15-min · Strategic framing", "cap": [8, 10], "slides": [
+    "open-title", "open-leverage", "open-shift-three", "p1-summary", "p2-lifecycle",
+    "p3-summary", "p4-triangle", "stack-8", "physical", "close-path"]},
+  "ebc-30min.md": {"label": "30-min · Core briefing", "cap": [15, 18], "slides": [
+    "open-title", "open-leverage", "open-why-now", "open-shift-three",
+    "p1-summary", "p1-agent", "p1-estate",
+    "p2-lifecycle", "p2-idcard", "p2-gateway",
+    "p3-summary", "p3-data", "p3-semantics",
+    "p4-triangle", "stack-8", "open-scale", "physical", "close-path"]},
+  "ebc-60min.md": {"label": "60-min · Deep-dive workshop", "cap": [28, 32], "slides": [
+    "open-title", "open-leverage", "open-why-now", "open-shift-three", "open-scale",
+    "p1-summary", "p1-agent", "p1-estate", "p1-headless",
+    "p2-lifecycle", "p2-idcard", "p2-gateway", "p2-registry", "p2-observe",
+    "p3-summary", "p3-models", "p3-data", "p3-semantics", "p3-automate", "p3-open",
+    "p4-triangle", "p4-cost", "p4-risk", "p4-accuracy",
+    "stack-arch", "stack-8", "stack-cloud", "stack-ucp", "stack-antigravity",
+    "physical", "close-path", "close-line"]}
+}
