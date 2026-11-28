@@ -1,0 +1,70 @@
+# Sources the daily run ingests. tier: 1 = Google primary (can be [confirmed]),
+# 2 = credible press (tag [reported]), 3 = commentary/aggregators (lead only, never cited alone).
+last_run: 2026-11-28
+
+primary:
+  - name: Google Cloud Blog
+    url: https://cloud.google.com/blog/
+    tier: 1
+    pillars: [P1, P2, P3, P4]
+  - name: Gemini Enterprise release notes
+    url: https://docs.cloud.google.com/gemini/enterprise/docs/release-notes
+    tier: 1
+    pillars: [P1, P2]
+  - name: Gemini Enterprise Agent Platform release notes
+    url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
+    tier: 1
+    pillars: [P2, P3, P4]
+  - name: BigQuery release notes
+    url: https://docs.cloud.google.com/bigquery/docs/release-notes
+    tier: 1
+    pillars: [P3]
+  - name: Google Cloud release notes (all products)
+    url: https://docs.cloud.google.com/release-notes
+    tier: 1
+  - name: Google Workspace Updates blog
+    url: https://workspaceupdates.googleblog.com/
+    tier: 1
+    pillars: [P1]
+  - name: Google DeepMind blog and models index
+    url: https://deepmind.google/models/
+    tier: 1
+    differentiators: [D3, D8]
+  - name: The Keyword (blog.google)
+    url: https://blog.google/
+    tier: 1
+    differentiators: [D6]
+  - name: Google Cloud Press Corner
+    url: https://www.googlecloudpresscorner.com/
+    tier: 1
+  - name: Alphabet Investor Relations
+    url: https://abc.xyz/investor/
+    tier: 1
+    notes: quarterly numbers; always prefer the 10-Q over press summaries
+  - name: Wiz blog
+    url: https://www.wiz.io/blog
+    tier: 1
+    differentiators: [D2]
+  - name: Antigravity changelog
+    url: https://antigravity.google/
+    tier: 1
+    differentiators: [D7]
+  - name: UCP spec
+    url: https://ucp.dev/
+    tier: 1
+    differentiators: [D6]
+
+press:
+  - {name: TechCrunch, url: https://techcrunch.com/tag/google/, tier: 2}
+  - {name: 9to5Google, url: https://9to5google.com/, tier: 2}
+  - {name: The Decoder, url: https://the-decoder.com/, tier: 2}
+  - {name: SecurityWeek, url: https://www.securityweek.com/, tier: 2}
+  - {name: SiliconANGLE, url: https://siliconangle.com/, tier: 2}
+  - {name: Search Engine Land, url: https://searchengineland.com/, tier: 2}
+
+leads_only:
+  - {name: Releasebot Google tracker, url: https://releasebot.io/updates/google, tier: 3}
+  - {name: TechJack AI brief, url: https://techjacksolutions.com/ai-brief/, tier: 3}
+
+manual_inputs:
+  notes: Links or notes Harsha drops in the project thread are ingested at the next run as tier 2 unless the link is Google-primary.
