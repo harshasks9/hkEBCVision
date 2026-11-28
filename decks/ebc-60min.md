@@ -1,6 +1,6 @@
 ---
 track: 60-min · Deep-dive workshop
-version: 2026-11-28 v0.2.0
+version: 2026-11-28 v0.3.0
 slides: 32 (cap 28–32)
 compiled_from: decks/src/slides.md via scripts/compile_decks.py (do not edit by hand)
 ---
@@ -25,7 +25,7 @@ Note: Walk on in silence and let the title sit for three seconds. Then: "A year 
 
 Note: This is the Naval frame. "Labor needs permission. Capital needs permission. Code and media gave us permissionless leverage, but it still waited for a human to click. Agents don't wait. That's why this is not another IT cycle. It's a new kind of leverage, and leverage compounds for whoever deploys it first, safely."
 ---
-<!-- id: open-why-now | layout: full | pillar: none -->
+<!-- id: open-why-now | layout: full | pillar: none | proof: P2-01,P2-02,P3-02,P1-02,D8-01 -->
 ### Why now
 # November 2026: the month agents got a badge, a firewall and a model menu.
 
@@ -57,7 +57,7 @@ Note: Kurian's move: let the ship log make the argument. "Eight launches in four
 
 Note: Jobs' rule of three, plus the floor everything stands on. "Three shifts are happening at the same time. Your people get a colleague. Agents join your org chart. Your workflows start running themselves. And none of it matters unless it's cheap, safe and right. That's the whole talk. Everything else is proof."
 ---
-<!-- id: open-scale | layout: full | pillar: stack -->
+<!-- id: open-scale | layout: full | pillar: stack | proof: P1-03,D1-01,D3-02 -->
 ### Momentum you can underwrite
 # This is not a science project. It's the fastest-scaling platform in enterprise software.
 
@@ -71,7 +71,7 @@ Note: Jobs' rule of three, plus the floor everything stands on. "Three shifts ar
 
 Note: Say each number, then pause. Don't explain them. "One billion people. Thirty-two billion tokens a minute. Nine out of ten of the Fortune 100. Cloud doubling year on year." Then: "Scale is how models get good and how costs come down. You inherit both." † Q3 2026 figures from earnings-call coverage; verify against the 10-Q before external use.
 ---
-<!-- id: p1-summary | layout: split | pillar: P1 -->
+<!-- id: p1-summary | layout: split | pillar: P1 | proof: P1-01,P1-05 -->
 ### Pillar 1 · Employees become more productive
 # The best interface is the one you already use.
 In-flow where people work. Headless everywhere else. One agent, one governance model.
@@ -82,7 +82,7 @@ In-flow where people work. Headless everywhere else. One agent, one governance m
 
 Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somewhere else. A new tab is a new habit, and habits are expensive. So we put the intelligence in the thread, the doc, the meeting, and expose the exact same agent as an API for every surface you build." Proof: Gemini agent announced Oct 8 at Gemini at Work 2026.
 ---
-<!-- id: p1-agent | layout: split | pillar: P1 -->
+<!-- id: p1-agent | layout: split | pillar: P1 | proof: P1-01 -->
 ### P1 · In-flow
 # Not a chatbot in the corner. A colleague in the thread.
 - Works across all of Workspace in one context
@@ -96,7 +96,7 @@ Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somew
 
 Note: "The agent sees what you see, across mail, files and calendar, so you never copy-paste context again. And when an agent becomes a coworker, it gets what every coworker gets: a name, a mailbox, a calendar and a line in the directory." Status: reported as private preview; do not commit to GA dates. Source: Google Cloud blog, Gemini at Work 2026 (Oct 8).
 ---
-<!-- id: p1-estate | layout: split | pillar: P1 -->
+<!-- id: p1-estate | layout: split | pillar: P1 | proof: P1-04,P1-02 -->
 ### P1 · Grounded in your whole estate
 # You don't move your content to the AI. The AI comes to your content.
 - **Microsoft 365** data store GA: SharePoint, OneDrive, Outlook, Teams, Entra (Nov 19)
@@ -109,7 +109,7 @@ Note: "The agent sees what you see, across mail, files and calendar, so you neve
 
 Note: For an M365-heavy customer, this is the objection-killer. "You're a Microsoft shop? Good. So is our agent. SharePoint, OneDrive, Outlook, Teams and Entra groups, GA as of last week, with GCC support." ⚠ ServiceNow is shown as one example of the ~82; confirm it's on the GA list for this customer's connectors before naming it aloud. Source: Gemini Enterprise release notes, Nov 3, 19 and 20.
 ---
-<!-- id: p1-headless | layout: full | pillar: P1 -->
+<!-- id: p1-headless | layout: full | pillar: P1 | proof: P1-05 -->
 ### P1 · Headless
 # Build the agent once. Call it from anywhere.
 
@@ -122,7 +122,7 @@ Note: For an M365-heavy customer, this is the objection-killer. "You're a Micros
 
 Note: "In-flow wins the employee. Headless wins the enterprise. The same agent, with the same identity and the same guardrails, shows up in Workspace, your portal, your contact center, and inside a partner's agent over A2A. You build once and govern once."
 ---
-<!-- id: p2-lifecycle | layout: full | pillar: P2 -->
+<!-- id: p2-lifecycle | layout: full | pillar: P2 | proof: P2-01,P2-02,P2-05 -->
 ### Pillar 2 · Agents become employees
 # Hire your agents the way you hire your people.
 
@@ -138,7 +138,7 @@ Note: "In-flow wins the employee. Headless wins the enterprise. The same agent, 
 
 Note: The HR metaphor is what makes this land with business leaders. "Nobody walks into your building without a badge. Nobody gets the keys to finance on day one. Everyone has a manager and a performance review, and when they leave, access goes with them. Your agents deserve exactly the same discipline, and now there's a platform that enforces it."
 ---
-<!-- id: p2-idcard | layout: split | pillar: P2 -->
+<!-- id: p2-idcard | layout: split | pillar: P2 | proof: P2-01 -->
 ### P2 · Agent Identity
 # Every action has a name on it.
 Each agent carries a **cryptographically attested identity**. With 3-legged OAuth (GA, Nov 13) it acts **as the signed-in user**, never as a shared super-account.
@@ -149,7 +149,7 @@ Each agent carries a **cryptographically attested identity**. With 3-legged OAut
 
 Note: "The question every CISO asks is: when an agent does something, who did it? Now the answer is precise: this agent, on behalf of this person, with this scope, through this gateway." Source: Gemini Enterprise release notes, Nov 13 (Agent Identity auth manager, 3LO GA). The card is an illustrative example, not a customer artifact.
 ---
-<!-- id: p2-gateway | layout: full | pillar: P2 -->
+<!-- id: p2-gateway | layout: full | pillar: P2 | proof: P2-02 -->
 ### P2 · Agent Governance
 # One checkpoint for every agent, on every cloud.
 
@@ -162,7 +162,7 @@ Note: "The question every CISO asks is: when an agent does something, who did it
 
 Note: "Governance in a prompt is a suggestion. Governance in the network path is a law. Every agent call goes through one gateway, and that now includes agents running on AWS and Azure." Status: GKE preview Nov 12; cross-cloud limited preview Nov 11, free during preview; VPC + static IP for MCP GA Oct 27. Source: Agent Platform release notes.
 ---
-<!-- id: p2-registry | layout: split | pillar: P2 -->
+<!-- id: p2-registry | layout: split | pillar: P2 | proof: P2-03,P2-04 -->
 ### P2 · Agent Registry
 # You can't govern what you can't count.
 One registry in a management project discovers every agent across member projects (Nov 10). Semantic policies match **user intent**, on by default.
@@ -176,7 +176,7 @@ One registry in a management project discovers every agent across member project
 
 Note: "The first governance question isn't 'is this agent safe?' It's 'how many agents do we have?' Most companies can't answer that today. The registry answers it across every project." ⚠ The reported AgentDojo result (prompt-injection success cut from 48.7% to 0.9%) is still on hold; don't quote it until it's confirmed on a Google page.
 ---
-<!-- id: p2-observe | layout: split | pillar: P2 -->
+<!-- id: p2-observe | layout: split | pillar: P2 | proof: P2-05 -->
 ### P2 · Onboarding & observability
 # Trust is a dashboard, not a feeling.
 What's shipped for watching the agent workforce, with status and date.
@@ -195,7 +195,7 @@ What's shipped for watching the agent workforce, with status and date.
 
 Note: "Onboarding an agent should look like onboarding a person: a sandbox, a probation period, metrics, then promotion to production." ⚠ Readiness-evals story still needs a customer example. Sources: Agent Platform and Gemini Enterprise release notes.
 ---
-<!-- id: p3-summary | layout: full | pillar: P3 -->
+<!-- id: p3-summary | layout: full | pillar: P3 | proof: P3-01,P3-02,P3-03 -->
 ### Pillar 3 · Workflows run themselves
 # The right model. Your context. Triggered by meaning.
 
@@ -208,7 +208,7 @@ Note: "Onboarding an agent should look like onboarding a person: a sandbox, a pr
 
 Note: "Intelligence without context is a smart stranger. Context without automation is a smart assistant waiting for instructions. You need all three: the right model for each step, grounded in your data, kicked off by what happens in your business, not by a clock."
 ---
-<!-- id: p3-models | layout: full | pillar: P3 -->
+<!-- id: p3-models | layout: full | pillar: P3 | proof: P3-01,D3-01 -->
 ### P3 · More intelligent
 # Don't pick a model. Pick a router.
 
@@ -223,7 +223,7 @@ Note: "Intelligence without context is a smart stranger. Context without automat
 
 Note: "The winning architecture isn't one giant model. It's a router that sends each step to the cheapest model that gets it right. Google shipped four Gemini 4 models in about eight weeks, and the Gemini agent already routes across Gemini and Claude." Prices are per 1M input/output tokens as reported by The Decoder (Nov 19). ⚠ Flagship ordering (Hydrogen vs Argon) is unconfirmed, so don't rank them aloud.
 ---
-<!-- id: p3-data | layout: split | pillar: P3 -->
+<!-- id: p3-data | layout: split | pillar: P3 | proof: P3-02,D4-01 -->
 ### P3 · More autonomous
 # Agents get smart where your data lives.
 Agentic Data Cloud update, Nov 4. All **GA**: BigQuery Graph · Spanner Omni · Iceberg federation with Databricks, Snowflake, AWS Glue · Data Agent Kit.
@@ -234,7 +234,7 @@ Agentic Data Cloud update, Nov 4. All **GA**: BigQuery Graph · Spanner Omni · 
 
 Note: "Every vendor will tell you their model is smart. The question is whether it understands *your* business: your customers, your products, your definitions of revenue. That understanding lives in the data layer, so that's where we put the intelligence." Named customers: PayPal, Siemens, Telus, Vodafone, Walmart. Source: Google Cloud blog, Nov 4.
 ---
-<!-- id: p3-semantics | layout: split | pillar: P3 -->
+<!-- id: p3-semantics | layout: split | pillar: P3 | proof: P4-04,D4-02 -->
 ### P3 · Semantics
 # Meaning beats more tokens.
 Knowledge Catalog semantic models (GA) teach agents your business definitions, across BigQuery, LookML, Databricks, Snowflake, dbt and SAP.
@@ -248,7 +248,7 @@ Knowledge Catalog semantic models (GA) teach agents your business definitions, a
 
 Note: "Four times more accurate, using a quarter of the tokens. That's the whole economics of enterprise AI in one sentence: meaning is cheaper than brute force." Always say "Google's internal benchmark".
 ---
-<!-- id: p3-automate | layout: split | pillar: P3 -->
+<!-- id: p3-automate | layout: split | pillar: P3 | proof: P3-03,D7-01 -->
 ### P3 · More automated
 # Stop scheduling work. Start subscribing to events.
 - **Deferred tier GA** (Nov 16): 50% off agent jobs queued for off-peak; 24-hour target, 7-day state
@@ -265,7 +265,7 @@ Note: "Four times more accurate, using a quarter of the tokens. That's the whole
 
 Note: "A cron job is a guess about when work will matter. An event is a fact. Intent is judgment. We're moving workflows from guesses to judgment, and pricing the patient work at half price." ⚠ No dedicated semantic-trigger launch yet; describe it as direction, not a shipped feature.
 ---
-<!-- id: p3-open | layout: split | pillar: P3 -->
+<!-- id: p3-open | layout: split | pillar: P3 | proof: P3-04,P3-05,D6-01 -->
 ### P3 · Open by design
 # Your agents will work with agents you didn't build.
 - Cross-cloud interconnect for AWS and Azure, **zero variable egress** (GA)
@@ -281,7 +281,7 @@ Note: "A cron job is a guess about when work will matter. An event is a fact. In
 
 Note: "Closed agents are the new data silos. The protocols underneath — MCP for tools, A2A for other agents, AP2 for payments, UCP for commerce — mean your agents can work with your suppliers' and customers' agents." ⚠ The A2A move to the Linux Foundation is unverified; leave it out.
 ---
-<!-- id: p4-triangle | layout: full | pillar: P4 -->
+<!-- id: p4-triangle | layout: full | pillar: P4 | proof: P4-01,P4-02,P4-04 -->
 ### Pillar 4 · Conditions of success
 # Cheap. Safe. Right. Don't pick two.
 
@@ -294,7 +294,7 @@ Note: "Closed agents are the new data silos. The protocols underneath — MCP fo
 
 Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurate and expensive. The reason we don't make you choose is that we own the chip, the security graph and the data layer, the three things that decide cost, risk and accuracy."
 ---
-<!-- id: p4-cost | layout: split | pillar: P4 -->
+<!-- id: p4-cost | layout: split | pillar: P4 | proof: P4-01,D5-01 -->
 ### P4 · Lowest cost
 # Own the silicon, own the cost curve.
 - **Ironwood TPU** GA since April: 4.6 PFLOPS per chip, 9,216-chip superpods
@@ -311,7 +311,7 @@ Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurat
 
 Note: "Every layer you don't own is a tax you pay on every token. We design the chip, the network, the data platform and the model together, and the savings show up on your bill." TPU 8i's "80% better price-performance" is Google's claim; attribute it if used.
 ---
-<!-- id: p4-risk | layout: split | pillar: P4 -->
+<!-- id: p4-risk | layout: split | pillar: P4 | proof: P4-02,P4-03,D2-01 -->
 ### P4 · Lowest risk
 # Defense in depth, for a workforce that never sleeps.
 - **Wiz** joined Google Cloud (closed Mar 11); still protects AWS, Azure and OCI
@@ -328,7 +328,7 @@ Note: "Every layer you don't own is a tax you pay on every token. We design the 
 
 Note: "An agent is a new kind of insider. So you protect it the way you protect your crown jewels: in rings. Identity at the center, then the model shield, the sandbox, the gateway, and Wiz watching the whole estate, including the clouds that aren't ours." Skip the deal value; sources disagree ($32B vs $29.5B). The 95% figure comes from Q3 call coverage.
 ---
-<!-- id: p4-accuracy | layout: full | pillar: P4 -->
+<!-- id: p4-accuracy | layout: full | pillar: P4 | proof: P4-04,P4-05 -->
 ### P4 · Highest accuracy
 # An answer you can't verify is an opinion.
 
@@ -342,7 +342,7 @@ Note: "An agent is a new kind of insider. So you protect it the way you protect 
 
 Note: "Accuracy isn't a model property. It's a system property: grounding, semantics, routing and continuous evaluation. We give you every step, instrumented." ⚠ Still need a customer accuracy proof point.
 ---
-<!-- id: stack-arch | layout: full | pillar: stack -->
+<!-- id: stack-arch | layout: full | pillar: stack | proof: D1-02 -->
 ### Act III · The stack
 # Only a full stack can make all four pillars true at once.
 
@@ -359,7 +359,7 @@ Note: "Accuracy isn't a model property. It's a system property: grounding, seman
 
 Note: Walk it bottom to top. "Each layer is a choice somebody else makes for you, unless you own it. We own all seven, so the cost, risk and accuracy decisions are made once, together, in your favor."
 ---
-<!-- id: stack-8 | layout: full | pillar: stack -->
+<!-- id: stack-8 | layout: full | pillar: stack | proof: D1-01,D2-01,D3-01,D4-01,D5-01,D6-01,D7-01,D8-01 -->
 ### Why Google
 # Eight advantages. One company.
 
@@ -377,7 +377,7 @@ Note: Walk it bottom to top. "Each layer is a choice somebody else makes for you
 
 Note: "Others have some of these. Nobody else has all eight under one roof, and the compounding comes from them working together: consumer scale trains the models, the models run on our chips, the chips are secured by Wiz, and the data platform makes all of it accurate." In the 15-min track, stop here on D1 and D3, then go straight to the close.
 ---
-<!-- id: stack-cloud | layout: full | pillar: stack -->
+<!-- id: stack-cloud | layout: full | pillar: stack | proof: D1-01,D5-01,D5-02 -->
 ### D1 · D5 · Cloud and silicon
 # Growth you can underwrite, on silicon we design.
 
@@ -391,7 +391,7 @@ Note: "Others have some of these. Nobody else has all eight under one roof, and 
 
 Note: "Durability matters when you're choosing who will run your agent workforce for the next decade. A $560 billion backlog is other enterprises voting with signed contracts." Also: about 100 TPU customers; Anthropic committed to up to 1M TPUs. † Verify all Q3 figures against the 10-Q.
 ---
-<!-- id: stack-ucp | layout: split | pillar: stack -->
+<!-- id: stack-ucp | layout: split | pillar: stack | proof: D6-01,D6-02 -->
 ### D6 · Consumer bets
 # What works for a billion consumers gets hardened for the enterprise.
 **Universal Commerce Protocol** (Jan 2026): an open standard for agentic commerce from discovery to checkout, built on A2A, AP2 and MCP. It powers checkout in AI Mode and the Gemini app.
@@ -402,7 +402,7 @@ Note: "Durability matters when you're choosing who will run your agent workforce
 
 Note: "When your customers' agents start shopping, they'll speak UCP. Co-developed with Shopify, Etsy, Wayfair, Target and Walmart; endorsed by Visa, Mastercard, Stripe, American Express, Adyen and more." ⚠ Expansions after January 2026 are not yet verified.
 ---
-<!-- id: stack-antigravity | layout: full | pillar: stack -->
+<!-- id: stack-antigravity | layout: full | pillar: stack | proof: D7-01,D7-02 -->
 ### D7 · Antigravity harness
 # Software that writes software, while you sleep.
 
@@ -416,7 +416,7 @@ Note: "When your customers' agents start shopping, they'll speak UCP. Co-develop
 
 Note: "Antigravity 2.0 shipped at I/O in May: desktop app, CLI and SDK. Version 2.29 on Nov 6 added Remote Agents, so the work keeps going after you close the lid." Commercial hook: the Gemini Code Assist entitlement bundled with Gemini Enterprise ends Mar 31, 2027, and Antigravity is the named successor. Every Code Assist customer needs a migration conversation.
 ---
-<!-- id: physical | layout: split | pillar: stack -->
+<!-- id: physical | layout: split | pillar: stack | proof: D8-01,D8-02 -->
 ### One more thing
 # Physical AI. Agents with hands.
 **Gemini Robotics 2.5** (Nov 10), Google's most capable vision-language-action model. Apptronik's Apollo 2 humanoid on **Mercedes-Benz** lines in Kecskemét and Sindelfingen.

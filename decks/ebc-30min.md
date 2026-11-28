@@ -1,6 +1,6 @@
 ---
 track: 30-min · Core briefing
-version: 2026-11-28 v0.2.0
+version: 2026-11-28 v0.3.0
 slides: 18 (cap 15–18)
 compiled_from: decks/src/slides.md via scripts/compile_decks.py (do not edit by hand)
 ---
@@ -25,7 +25,7 @@ Note: Walk on in silence and let the title sit for three seconds. Then: "A year 
 
 Note: This is the Naval frame. "Labor needs permission. Capital needs permission. Code and media gave us permissionless leverage, but it still waited for a human to click. Agents don't wait. That's why this is not another IT cycle. It's a new kind of leverage, and leverage compounds for whoever deploys it first, safely."
 ---
-<!-- id: open-why-now | layout: full | pillar: none -->
+<!-- id: open-why-now | layout: full | pillar: none | proof: P2-01,P2-02,P3-02,P1-02,D8-01 -->
 ### Why now
 # November 2026: the month agents got a badge, a firewall and a model menu.
 
@@ -57,7 +57,7 @@ Note: Kurian's move: let the ship log make the argument. "Eight launches in four
 
 Note: Jobs' rule of three, plus the floor everything stands on. "Three shifts are happening at the same time. Your people get a colleague. Agents join your org chart. Your workflows start running themselves. And none of it matters unless it's cheap, safe and right. That's the whole talk. Everything else is proof."
 ---
-<!-- id: p1-summary | layout: split | pillar: P1 -->
+<!-- id: p1-summary | layout: split | pillar: P1 | proof: P1-01,P1-05 -->
 ### Pillar 1 · Employees become more productive
 # The best interface is the one you already use.
 In-flow where people work. Headless everywhere else. One agent, one governance model.
@@ -68,7 +68,7 @@ In-flow where people work. Headless everywhere else. One agent, one governance m
 
 Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somewhere else. A new tab is a new habit, and habits are expensive. So we put the intelligence in the thread, the doc, the meeting, and expose the exact same agent as an API for every surface you build." Proof: Gemini agent announced Oct 8 at Gemini at Work 2026.
 ---
-<!-- id: p1-agent | layout: split | pillar: P1 -->
+<!-- id: p1-agent | layout: split | pillar: P1 | proof: P1-01 -->
 ### P1 · In-flow
 # Not a chatbot in the corner. A colleague in the thread.
 - Works across all of Workspace in one context
@@ -82,7 +82,7 @@ Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somew
 
 Note: "The agent sees what you see, across mail, files and calendar, so you never copy-paste context again. And when an agent becomes a coworker, it gets what every coworker gets: a name, a mailbox, a calendar and a line in the directory." Status: reported as private preview; do not commit to GA dates. Source: Google Cloud blog, Gemini at Work 2026 (Oct 8).
 ---
-<!-- id: p1-estate | layout: split | pillar: P1 -->
+<!-- id: p1-estate | layout: split | pillar: P1 | proof: P1-04,P1-02 -->
 ### P1 · Grounded in your whole estate
 # You don't move your content to the AI. The AI comes to your content.
 - **Microsoft 365** data store GA: SharePoint, OneDrive, Outlook, Teams, Entra (Nov 19)
@@ -95,7 +95,7 @@ Note: "The agent sees what you see, across mail, files and calendar, so you neve
 
 Note: For an M365-heavy customer, this is the objection-killer. "You're a Microsoft shop? Good. So is our agent. SharePoint, OneDrive, Outlook, Teams and Entra groups, GA as of last week, with GCC support." ⚠ ServiceNow is shown as one example of the ~82; confirm it's on the GA list for this customer's connectors before naming it aloud. Source: Gemini Enterprise release notes, Nov 3, 19 and 20.
 ---
-<!-- id: p2-lifecycle | layout: full | pillar: P2 -->
+<!-- id: p2-lifecycle | layout: full | pillar: P2 | proof: P2-01,P2-02,P2-05 -->
 ### Pillar 2 · Agents become employees
 # Hire your agents the way you hire your people.
 
@@ -111,7 +111,7 @@ Note: For an M365-heavy customer, this is the objection-killer. "You're a Micros
 
 Note: The HR metaphor is what makes this land with business leaders. "Nobody walks into your building without a badge. Nobody gets the keys to finance on day one. Everyone has a manager and a performance review, and when they leave, access goes with them. Your agents deserve exactly the same discipline, and now there's a platform that enforces it."
 ---
-<!-- id: p2-idcard | layout: split | pillar: P2 -->
+<!-- id: p2-idcard | layout: split | pillar: P2 | proof: P2-01 -->
 ### P2 · Agent Identity
 # Every action has a name on it.
 Each agent carries a **cryptographically attested identity**. With 3-legged OAuth (GA, Nov 13) it acts **as the signed-in user**, never as a shared super-account.
@@ -122,7 +122,7 @@ Each agent carries a **cryptographically attested identity**. With 3-legged OAut
 
 Note: "The question every CISO asks is: when an agent does something, who did it? Now the answer is precise: this agent, on behalf of this person, with this scope, through this gateway." Source: Gemini Enterprise release notes, Nov 13 (Agent Identity auth manager, 3LO GA). The card is an illustrative example, not a customer artifact.
 ---
-<!-- id: p2-gateway | layout: full | pillar: P2 -->
+<!-- id: p2-gateway | layout: full | pillar: P2 | proof: P2-02 -->
 ### P2 · Agent Governance
 # One checkpoint for every agent, on every cloud.
 
@@ -135,7 +135,7 @@ Note: "The question every CISO asks is: when an agent does something, who did it
 
 Note: "Governance in a prompt is a suggestion. Governance in the network path is a law. Every agent call goes through one gateway, and that now includes agents running on AWS and Azure." Status: GKE preview Nov 12; cross-cloud limited preview Nov 11, free during preview; VPC + static IP for MCP GA Oct 27. Source: Agent Platform release notes.
 ---
-<!-- id: p3-summary | layout: full | pillar: P3 -->
+<!-- id: p3-summary | layout: full | pillar: P3 | proof: P3-01,P3-02,P3-03 -->
 ### Pillar 3 · Workflows run themselves
 # The right model. Your context. Triggered by meaning.
 
@@ -148,7 +148,7 @@ Note: "Governance in a prompt is a suggestion. Governance in the network path is
 
 Note: "Intelligence without context is a smart stranger. Context without automation is a smart assistant waiting for instructions. You need all three: the right model for each step, grounded in your data, kicked off by what happens in your business, not by a clock."
 ---
-<!-- id: p3-data | layout: split | pillar: P3 -->
+<!-- id: p3-data | layout: split | pillar: P3 | proof: P3-02,D4-01 -->
 ### P3 · More autonomous
 # Agents get smart where your data lives.
 Agentic Data Cloud update, Nov 4. All **GA**: BigQuery Graph · Spanner Omni · Iceberg federation with Databricks, Snowflake, AWS Glue · Data Agent Kit.
@@ -159,7 +159,7 @@ Agentic Data Cloud update, Nov 4. All **GA**: BigQuery Graph · Spanner Omni · 
 
 Note: "Every vendor will tell you their model is smart. The question is whether it understands *your* business: your customers, your products, your definitions of revenue. That understanding lives in the data layer, so that's where we put the intelligence." Named customers: PayPal, Siemens, Telus, Vodafone, Walmart. Source: Google Cloud blog, Nov 4.
 ---
-<!-- id: p3-semantics | layout: split | pillar: P3 -->
+<!-- id: p3-semantics | layout: split | pillar: P3 | proof: P4-04,D4-02 -->
 ### P3 · Semantics
 # Meaning beats more tokens.
 Knowledge Catalog semantic models (GA) teach agents your business definitions, across BigQuery, LookML, Databricks, Snowflake, dbt and SAP.
@@ -173,7 +173,7 @@ Knowledge Catalog semantic models (GA) teach agents your business definitions, a
 
 Note: "Four times more accurate, using a quarter of the tokens. That's the whole economics of enterprise AI in one sentence: meaning is cheaper than brute force." Always say "Google's internal benchmark".
 ---
-<!-- id: p4-triangle | layout: full | pillar: P4 -->
+<!-- id: p4-triangle | layout: full | pillar: P4 | proof: P4-01,P4-02,P4-04 -->
 ### Pillar 4 · Conditions of success
 # Cheap. Safe. Right. Don't pick two.
 
@@ -186,7 +186,7 @@ Note: "Four times more accurate, using a quarter of the tokens. That's the whole
 
 Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurate and expensive. The reason we don't make you choose is that we own the chip, the security graph and the data layer, the three things that decide cost, risk and accuracy."
 ---
-<!-- id: stack-8 | layout: full | pillar: stack -->
+<!-- id: stack-8 | layout: full | pillar: stack | proof: D1-01,D2-01,D3-01,D4-01,D5-01,D6-01,D7-01,D8-01 -->
 ### Why Google
 # Eight advantages. One company.
 
@@ -204,7 +204,7 @@ Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurat
 
 Note: "Others have some of these. Nobody else has all eight under one roof, and the compounding comes from them working together: consumer scale trains the models, the models run on our chips, the chips are secured by Wiz, and the data platform makes all of it accurate." In the 15-min track, stop here on D1 and D3, then go straight to the close.
 ---
-<!-- id: open-scale | layout: full | pillar: stack -->
+<!-- id: open-scale | layout: full | pillar: stack | proof: P1-03,D1-01,D3-02 -->
 ### Momentum you can underwrite
 # This is not a science project. It's the fastest-scaling platform in enterprise software.
 
@@ -218,7 +218,7 @@ Note: "Others have some of these. Nobody else has all eight under one roof, and 
 
 Note: Say each number, then pause. Don't explain them. "One billion people. Thirty-two billion tokens a minute. Nine out of ten of the Fortune 100. Cloud doubling year on year." Then: "Scale is how models get good and how costs come down. You inherit both." † Q3 2026 figures from earnings-call coverage; verify against the 10-Q before external use.
 ---
-<!-- id: physical | layout: split | pillar: stack -->
+<!-- id: physical | layout: split | pillar: stack | proof: D8-01,D8-02 -->
 ### One more thing
 # Physical AI. Agents with hands.
 **Gemini Robotics 2.5** (Nov 10), Google's most capable vision-language-action model. Apptronik's Apollo 2 humanoid on **Mercedes-Benz** lines in Kecskemét and Sindelfingen.

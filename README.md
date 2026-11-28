@@ -7,6 +7,7 @@ single narrative source and tracked with an auditable history.
 decks/                 compiled output (never edit by hand; run scripts/compile_decks.py)
   src/slides.md        the slide library: every slide once, with its infographic spec and speaker script
   src/tracks.json      which library slides each track uses, and the slide caps
+  src/map.json         where each slide sits on the keynote-website map (territory per act/pillar)
   ebc-15min.md         8–10 slides  · strategic framing, one takeaway per pillar
   ebc-30min.md         15–18 slides · 4 pillars + execution vectors + differentiators
   ebc-60min.md         28–32 slides · architecture, proof points, ecosystem bets
@@ -19,7 +20,9 @@ intel/
 history/CHANGELOG.md   executive-narrative changelog (newest first)
 scripts/compile_decks.py  builds the three tracks from the library and enforces caps
 scripts/check_caps.py  re-checks slide caps on the compiled decks
-scripts/build_preview.py  renders preview/template.html (keynote stage + infographics) to one HTML file
+scripts/build_preview.py  builds the keynote website (preview/site.html + slides.js/.css) into one HTML file:
+                       a zoomable map (decks/src/map.json), 15/30/60 tours, and click-through proof points
+                       parsed live from narrative/
 narrative/context/style.md  the presentation voice, act structure, signature lines and viz grammar
 ```
 

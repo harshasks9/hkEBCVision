@@ -1,6 +1,6 @@
 ---
 track: 15-min · Strategic framing
-version: 2026-11-28 v0.2.0
+version: 2026-11-28 v0.3.0
 slides: 10 (cap 8–10)
 compiled_from: decks/src/slides.md via scripts/compile_decks.py (do not edit by hand)
 ---
@@ -39,7 +39,7 @@ Note: This is the Naval frame. "Labor needs permission. Capital needs permission
 
 Note: Jobs' rule of three, plus the floor everything stands on. "Three shifts are happening at the same time. Your people get a colleague. Agents join your org chart. Your workflows start running themselves. And none of it matters unless it's cheap, safe and right. That's the whole talk. Everything else is proof."
 ---
-<!-- id: p1-summary | layout: split | pillar: P1 -->
+<!-- id: p1-summary | layout: split | pillar: P1 | proof: P1-01,P1-05 -->
 ### Pillar 1 · Employees become more productive
 # The best interface is the one you already use.
 In-flow where people work. Headless everywhere else. One agent, one governance model.
@@ -50,7 +50,7 @@ In-flow where people work. Headless everywhere else. One agent, one governance m
 
 Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somewhere else. A new tab is a new habit, and habits are expensive. So we put the intelligence in the thread, the doc, the meeting, and expose the exact same agent as an API for every surface you build." Proof: Gemini agent announced Oct 8 at Gemini at Work 2026.
 ---
-<!-- id: p2-lifecycle | layout: full | pillar: P2 -->
+<!-- id: p2-lifecycle | layout: full | pillar: P2 | proof: P2-01,P2-02,P2-05 -->
 ### Pillar 2 · Agents become employees
 # Hire your agents the way you hire your people.
 
@@ -66,7 +66,7 @@ Note: "Adoption doesn't fail because AI isn't smart. It fails because it's somew
 
 Note: The HR metaphor is what makes this land with business leaders. "Nobody walks into your building without a badge. Nobody gets the keys to finance on day one. Everyone has a manager and a performance review, and when they leave, access goes with them. Your agents deserve exactly the same discipline, and now there's a platform that enforces it."
 ---
-<!-- id: p3-summary | layout: full | pillar: P3 -->
+<!-- id: p3-summary | layout: full | pillar: P3 | proof: P3-01,P3-02,P3-03 -->
 ### Pillar 3 · Workflows run themselves
 # The right model. Your context. Triggered by meaning.
 
@@ -79,7 +79,7 @@ Note: The HR metaphor is what makes this land with business leaders. "Nobody wal
 
 Note: "Intelligence without context is a smart stranger. Context without automation is a smart assistant waiting for instructions. You need all three: the right model for each step, grounded in your data, kicked off by what happens in your business, not by a clock."
 ---
-<!-- id: p4-triangle | layout: full | pillar: P4 -->
+<!-- id: p4-triangle | layout: full | pillar: P4 | proof: P4-01,P4-02,P4-04 -->
 ### Pillar 4 · Conditions of success
 # Cheap. Safe. Right. Don't pick two.
 
@@ -92,7 +92,7 @@ Note: "Intelligence without context is a smart stranger. Context without automat
 
 Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurate and expensive. The reason we don't make you choose is that we own the chip, the security graph and the data layer, the three things that decide cost, risk and accuracy."
 ---
-<!-- id: stack-8 | layout: full | pillar: stack -->
+<!-- id: stack-8 | layout: full | pillar: stack | proof: D1-01,D2-01,D3-01,D4-01,D5-01,D6-01,D7-01,D8-01 -->
 ### Why Google
 # Eight advantages. One company.
 
@@ -110,7 +110,7 @@ Note: "Every AI vendor makes you choose. Cheap and risky. Safe and slow. Accurat
 
 Note: "Others have some of these. Nobody else has all eight under one roof, and the compounding comes from them working together: consumer scale trains the models, the models run on our chips, the chips are secured by Wiz, and the data platform makes all of it accurate." In the 15-min track, stop here on D1 and D3, then go straight to the close.
 ---
-<!-- id: physical | layout: split | pillar: stack -->
+<!-- id: physical | layout: split | pillar: stack | proof: D8-01,D8-02 -->
 ### One more thing
 # Physical AI. Agents with hands.
 **Gemini Robotics 2.5** (Nov 10), Google's most capable vision-language-action model. Apptronik's Apollo 2 humanoid on **Mercedes-Benz** lines in Kecskemét and Sindelfingen.

@@ -1,0 +1,9 @@
+{"regions": [
+ {"id": "act1", "p": "none", "t": "Act I · The shift", "line": "Every era gets a new kind of leverage.", "head": "open-title", "kids": ["open-leverage", "open-why-now", "open-shift-three", "open-scale"]},
+ {"id": "p1", "p": "P1", "t": "Pillar 1 · Employees become more productive", "line": "The best interface is the one you already use.", "head": "p1-summary", "kids": ["p1-agent", "p1-estate", "p1-headless"]},
+ {"id": "p2", "p": "P2", "t": "Pillar 2 · Agents become employees", "line": "Hire your agents the way you hire your people.", "head": "p2-lifecycle", "kids": ["p2-idcard", "p2-gateway", "p2-registry", "p2-observe"]},
+ {"id": "p3", "p": "P3", "t": "Pillar 3 · Workflows run themselves", "line": "The right model. Your context. Triggered by meaning.", "head": "p3-summary", "kids": ["p3-models", "p3-data", "p3-semantics", "p3-automate", "p3-open"]},
+ {"id": "p4", "p": "P4", "t": "Pillar 4 · Conditions of success", "line": "Cheap. Safe. Right. Don't pick two.", "head": "p4-triangle", "kids": ["p4-cost", "p4-risk", "p4-accuracy"]},
+ {"id": "stack", "p": "stack", "t": "Act III · The full stack", "line": "Every layer you don't own is a tax on every token.", "head": "stack-8", "kids": ["stack-arch", "stack-cloud", "stack-ucp", "stack-antigravity"]},
+ {"id": "finale", "p": "none", "t": "One more thing · The path", "line": "Play long games with long-term platforms.", "head": "physical", "kids": ["close-path", "close-line"]}
+]}

@@ -5,6 +5,28 @@ Why does it matter in a customer conversation?* Signal decisions for every run a
 
 ---
 
+## 2026-11-28 · v0.3.0 · Keynote website: a map you can fly through
+
+**Run type:** presentation-layer release, requested by Harsha ("an annual keynote website with clickable
+detail, Prezi style"). No new signals ingested; no proof point changed.
+
+### What landed
+| Change | What it replaced | Why it matters in the room |
+|---|---|---|
+| Zoomable map: seven territories (Act I, P1, P2, P3, P4, the Stack, the Finale), each with its signature line, every slide live inside it | Linear slide viewer | An executive sees the whole argument in one screen, then zooms where their interest is |
+| 15/30/60 become **tours**: numbered flight paths across the same map, other slides dimmed | Three separate viewers | Same framework and caps; switch depth mid-meeting without changing decks |
+| **Go deeper** on every slide: proof-point pills open a drawer with status tag, date, full detail, the "say it" line and source links, parsed live from `narrative/` | Proof only in speaker notes | Click-through evidence on demand; the deck and the narrative can't drift apart |
+| Script and What-changed tabs in the drawer; drag to pan, scroll to zoom, O for overview, F for full screen | Fixed notes panel | Works as a website for self-serve viewing and as a presenter tool |
+| Proof IDs added to slide headers (`| proof: P2-01,...`); `decks/src/map.json`; `preview/site.html`, `slides.js`, `slides.css` | `preview/template.html` (removed) | Daily runs update one narrative file and the site's drill-downs update with it |
+
+### Unchanged
+Slide caps (10 / 18 / 32), the 4 pillars and 8 differentiators, every confidence tag. † items still need
+checking against primary sources.
+
+**Commit:** `chore(ebc): 2026-11-28 - keynote website; zoomable map, tours, click-through proof`
+
+---
+
 ## 2026-11-28 · v0.2.0 · Keynote pass: "The agentic enterprise"
 
 **Run type:** presentation-layer release, requested by Harsha. No new signals ingested (same day as v0.1.0),

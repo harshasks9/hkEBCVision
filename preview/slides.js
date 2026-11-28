@@ -1,126 +1,3 @@
-<title>EBC Keynote Preview</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion-grade work: a flagship keynote being rehearsed
-   IDEA the presenter's confidence monitor: live stage, script beneath, filmstrip of real thumbnails
-   PICTURE the 1280x720 slide itself, every slide carrying its own infographic
-   COLOUR night stage #0a0c10, white ink, one accent per pillar (blue, red, yellow, green) + violet for the stack
-   TYPE Outfit for display + Inter for text
-   LAYOUT laptop: title row + track switch, stage full width, controls + script, filmstrip; phone: same order, stage scaled */
-:root{color-scheme:dark;--bg:#07080b;--stage:#0b0e14;--panel:#141923;--panel2:#1b2130;--ink:#f4f6fa;--dim:#9aa4b5;--line:#2a3142;--P1:#4d8dff;--P2:#ff5b4f;--P3:#ffc532;--P4:#2fd17b;--stack:#b28cff;--none:#e9ecf2}
-*{box-sizing:border-box;min-width:0}
-html,body{background:var(--bg)}
-body{color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(16px,2.4vw,32px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px}
-.top h1{font:700 clamp(30px,4vw,44px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0}
-.top p{color:var(--dim);margin:6px 0 0;font-size:15px}
-.seg{display:flex;background:var(--panel);border-radius:999px;padding:4px;gap:4px}
-.seg button{font:600 15px Inter,sans-serif;color:var(--dim);background:none;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:#0a0c10}
-.meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:14px;font-size:14px;color:var(--dim)}
-.meter{display:flex;gap:3px}
-.meter i{width:12px;height:12px;border-radius:3px;background:var(--panel2)}
-.meter i.on{background:var(--ink)}
-.meter i.cap{outline:1px dashed var(--dim);outline-offset:1px}
-.stagewrap{position:relative;width:100%;aspect-ratio:16/9;background:var(--stage);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.stagewrap:fullscreen{border-radius:0;background:#000;aspect-ratio:auto}
-.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;margin-top:14px;align-items:start}
-.btns{display:flex;gap:8px}
-.btns button{font:600 18px Inter,sans-serif;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-.btns button:hover{background:var(--panel2)}
-.btns button:disabled{opacity:.3;cursor:default}
-button:focus-visible{outline:3px solid var(--P1);outline-offset:2px}
-.script{background:var(--panel);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.6;color:#d6dbe5;margin:0}
-.script b{color:var(--ink);font-weight:600;margin-right:6px}
-.strip{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 8px;scrollbar-width:thin}
-.thumb{flex:0 0 192px;height:108px;position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:0;padding:0;background:var(--stage);box-shadow:0 0 0 1px var(--line)}
-.thumb[aria-current=true]{box-shadow:0 0 0 3px var(--ink)}
-.thumb .cv{transform:scale(.15);pointer-events:none}
-.thumb span{position:absolute;left:6px;bottom:4px;font:600 12px Inter;color:var(--dim);background:rgba(0,0,0,.6);padding:0 5px;border-radius:4px}
-.log{border-top:1px solid var(--line);margin-top:20px}
-.log h2{font:700 26px Outfit,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
-.log table{border-collapse:collapse;width:100%;font-size:14px}
-.log th,.log td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.log th{color:var(--dim);font-weight:600}
-.log h3{font:600 18px Outfit,sans-serif;margin:20px 0 6px}
-.scroll{overflow-x:auto}
-.small{color:var(--dim);font-size:13px}
-@media(max-width:640px){.ctrl{grid-template-columns:1fr}.thumb{flex-basis:144px;height:81px}.thumb .cv{transform:scale(.1125)}}
-
-/* ---------- the 1280x720 slide canvas ---------- */
-.cv{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:radial-gradient(1200px 700px at 85% 110%,color-mix(in srgb,var(--a) 16%,transparent),transparent 60%),var(--stage);color:var(--ink);font-family:Inter,sans-serif;overflow:hidden}
-.cv .txt{position:absolute;left:72px;top:60px;right:72px}
-.cv .kick{font:600 18px Inter;color:var(--a);letter-spacing:.01em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.cv .kick::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--a)}
-.cv h1{font:700 44px/1.08 Outfit,sans-serif;letter-spacing:-.02em;margin:0;max-width:1100px}
-.cv .body{margin-top:16px;font-size:21px;line-height:1.45;color:#cfd5e1}
-.cv .body p{margin:0 0 10px}
-.cv .body ul{margin:0;padding:0;list-style:none}
-.cv .body li{position:relative;padding-left:22px;margin:0 0 10px}
-.cv .body li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--a)}
-.cv .body strong{color:var(--ink);font-weight:600}
-.cv .viz{position:absolute}
-.cv .foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:13px;color:#6f7889}
-.cv .foot .v{color:var(--P3)}
-.lay-full .viz{left:72px;right:72px;top:236px;bottom:62px}
-.lay-split .txt{right:auto;width:480px}
-.lay-split h1{font-size:40px}
-.lay-split .viz{left:588px;right:56px;top:56px;bottom:56px}
-.lay-title{background:radial-gradient(900px 600px at 80% 20%,rgba(77,141,255,.22),transparent 60%),radial-gradient(800px 600px at 10% 110%,rgba(47,209,123,.16),transparent 60%),var(--stage)}
-.lay-title .txt{top:200px}
-.lay-title h1{font-size:112px;line-height:1;letter-spacing:-.035em}
-.lay-title .body{font:500 36px Outfit;color:#cfd5e1;margin-top:22px}
-.lay-title .kick{font-size:20px;color:var(--dim)}
-.lay-title .kick::before{background:var(--dim)}
-.bars4{position:absolute;left:72px;bottom:72px;display:flex;gap:10px}
-.bars4 i{width:72px;height:8px;border-radius:4px}
-.lay-statement .txt{top:220px}
-.lay-statement h1{font-size:76px;line-height:1.04;letter-spacing:-.03em;max-width:1050px}
-.lay-statement .body{font-size:26px;max-width:860px;margin-top:26px}
-
-/* viz atoms */
-.chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.25}
-.acc{color:var(--a)}
-.fill{position:absolute;inset:0}
-.row{display:flex;gap:16px}
-.lbl{font-size:14px;color:var(--dim)}
-.big{font:700 64px/1 Outfit;letter-spacing:-.02em}
-</style>
-
-<header class="band"><div class="wrap">
-  <div class="top">
-    <div><h1>The agentic enterprise</h1><p>EBC keynote preview · v0.2.0 · compiled 28 Nov 2026 · arrow keys to move, F for full screen</p></div>
-    <div class="seg" role="group" aria-label="Track">
-      <button data-t="t15" aria-pressed="true">15 min</button><button data-t="t30" aria-pressed="false">30 min</button><button data-t="t60" aria-pressed="false">60 min</button>
-    </div>
-  </div>
-  <div class="meta"><span id="trackLabel"></span><span class="meter" id="meter" aria-hidden="true"></span><span id="capLabel"></span></div>
-</div></header>
-
-<main class="band" style="padding-top:0"><div class="wrap">
-  <div class="stagewrap" id="stage"></div>
-  <div class="ctrl">
-    <div class="btns"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="fs" aria-label="Full screen">⤢</button></div>
-    <p class="script" id="note"></p>
-  </div>
-  <div class="strip" id="strip" aria-label="Slides in this track"></div>
-</div></main>
-
-<section class="band"><div class="wrap log">
-  <h2>What changed</h2>
-  <div id="log"></div>
-  <p class="small">Source of truth: decks/src/slides.md in the repo, compiled into three tracks. † marks a figure that still needs checking against a primary source. Example agent names are illustrative.</p>
-</div></section>
-
-<script>
-{
-const DATA = __DATA__;
-const CAPS={t15:[8,10],t30:[15,18],t60:[28,32]};
-const LABEL={t15:'15-min · Strategic framing',t30:'30-min · Core briefing',t60:'60-min · Deep-dive workshop'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inl=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
 const col=p=>'var(--'+(p&&p!=='none'?p:'none')+')';
@@ -237,46 +114,22 @@ V.roadmap=(o,w,h)=>`<div class="row" style="gap:6px;height:100%">${o.items.map((
 
 /* ---------- slide parsing & assembly ---------- */
 function parse(src){return src.split('\n---\n').slice(1).filter(b=>b.trim()).map(b=>{
-  const m=b.match(/<!-- id: ([\w-]+) \| layout: (\w+) \| pillar: ([\w-]+) -->/)||[,'x','full','none'];
+  const m=b.match(/<!-- id: ([\w-]+) \| layout: (\w+) \| pillar: ([\w-]+)(?: \| proof: ([\w,-]+))? -->/)||[,'x','full','none',''];
   let viz=null;b=b.replace(/```viz\n([\s\S]*?)\n```/,(_,j)=>{try{viz=JSON.parse(j)}catch(e){viz={type:'error',e:e.message}}return ''});
   const lines=b.split('\n').filter(l=>!l.startsWith('<!--'));
   const notes=lines.filter(l=>l.startsWith('Note:')).map(l=>l.slice(5).trim()).join(' ');
   const rest=lines.filter(l=>!l.startsWith('Note:'));
   const kick=(rest.find(l=>l.startsWith('### '))||'').slice(4),title=(rest.find(l=>l.startsWith('# '))||'').slice(2);
   const body=rest.filter(l=>!/^#{1,3} /.test(l)).join('\n').trim();
-  return {id:m[1],layout:m[2],pillar:m[3],kick,title,body,viz,notes}})}
+  return {id:m[1],layout:m[2],pillar:m[3],proof:(m[4]||'').split(',').filter(Boolean),kick,title,body,viz,notes}})}
 const BOX={full:[1136,422],split:[636,608]};
-function slideHTML(s,k,n){
+function slideHTML(s,label){
   const a=col(s.pillar==='none'?'P1':s.pillar);
   const [w,h]=BOX[s.layout]||BOX.full;
   let viz='';if(s.viz){const f=V[s.viz.type];viz=`<div class="viz">${f?f(s.viz,w,h):'<div class="chip">Unknown viz: '+esc(s.viz.type)+'</div>'}</div>`}
   const hasV=s.viz&&JSON.stringify(s.viz).includes('"v":1');
   return `<div class="cv lay-${s.layout}" style="--a:${a}"><div class="txt">${s.kick?`<div class="kick">${inl(s.kick)}</div>`:''}<h1>${inl(s.title)}</h1>${s.body?`<div class="body">${mdLite(s.body)}</div>`:''}</div>${viz}
   ${s.layout==='title'?'<div class="bars4"><i style="background:var(--P1)"></i><i style="background:var(--P2)"></i><i style="background:var(--P3)"></i><i style="background:var(--P4)"></i></div>':''}
-  <div class="foot"><span class="v">${hasV?'† Verify against primary source before external use':''}</span><span>${k+1} / ${n}</span></div></div>`}
+  <div class="foot"><span class="v">${hasV?'† Verify against primary source before external use':''}</span><span>${esc(label||'')}</span></div>
+  ${s.proof.length?`<div class="deeper"><span>Go deeper</span>${s.proof.map(p=>`<button class="pf" data-proof="${esc(p)}" data-slide="${esc(s.id)}">${esc(p)}</button>`).join('')}</div>`:''}</div>`}
 
-const decks={t15:parse(DATA.t15),t30:parse(DATA.t30),t60:parse(DATA.t60)};
-let track='t15',i=0;const $=id=>document.getElementById(id);
-function fit(){const st=$('stage'),cv=st.querySelector('.cv');if(!cv)return;const sw=st.clientWidth,sh=st.clientHeight,sc=Math.min(sw/1280,sh/720);
-  cv.style.transform=`translate(${(sw-1280*sc)/2}px,${(sh-720*sc)/2}px) scale(${sc})`}
-function render(){const d=decks[track],s=d[i];$('stage').innerHTML=slideHTML(s,i,d.length);fit();
-  $('note').innerHTML='<b>Script</b>'+esc(s.notes||'No script on this slide.');
-  $('prev').disabled=i===0;$('next').disabled=i===d.length-1;
-  document.querySelectorAll('.thumb').forEach((b,k)=>{b.setAttribute('aria-current',k===i);if(k===i)b.scrollIntoView({block:'nearest',inline:'nearest'})})}
-function setTrack(t,keep){track=CAPS[t]?t:'t15';i=0;const d=decks[track],[lo,hi]=CAPS[track];
-  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===track));
-  $('trackLabel').textContent=LABEL[track]+' · '+d.length+' slides';$('capLabel').textContent='cap '+lo+'–'+hi;
-  $('meter').innerHTML=Array.from({length:hi},(_,k)=>`<i class="${k<d.length?'on':''} ${k===hi-1?'cap':''}"></i>`).join('');
-  $('strip').innerHTML=d.map((s,k)=>`<button class="thumb" data-k="${k}" aria-label="Slide ${k+1}: ${esc(s.title)}">${slideHTML(s,k,d.length)}<span>${k+1}</span></button>`).join('');
-  $('strip').querySelectorAll('.thumb').forEach(b=>b.onclick=()=>{i=+b.dataset.k;render()});
-  if(!keep)history.replaceState(null,'','#'+track);render()}
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setTrack(b.dataset.t));
-$('prev').onclick=()=>{if(i>0){i--;render()}};$('next').onclick=()=>{if(i<decks[track].length-1){i++;render()}};
-$('fs').onclick=()=>{const st=$('stage');try{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen()}catch(e){}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();$('next').click()}if(e.key==='ArrowLeft')$('prev').click();if(e.key==='f'||e.key==='F')$('fs').click()});
-const ro=new ResizeObserver(fit);ro.observe($('stage'));
-window.addEventListener('hashchange',()=>setTrack(location.hash.slice(1),true));
-$('log').innerHTML=mdLite(DATA.log);
-setTrack(location.hash.slice(1),true);
-}
-</script>

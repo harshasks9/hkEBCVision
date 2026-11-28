@@ -1,0 +1,42 @@
+/* ---------- the 1280x720 slide canvas ---------- */
+.cv{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:radial-gradient(1200px 700px at 85% 110%,color-mix(in srgb,var(--a) 16%,transparent),transparent 60%),var(--stage);color:var(--ink);font-family:Inter,sans-serif;overflow:hidden}
+.cv .txt{position:absolute;left:72px;top:60px;right:72px}
+.cv .kick{font:600 18px Inter;color:var(--a);letter-spacing:.01em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.cv .kick::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--a)}
+.cv h1{font:700 44px/1.08 Outfit,sans-serif;letter-spacing:-.02em;margin:0;max-width:1100px}
+.cv .body{margin-top:16px;font-size:21px;line-height:1.45;color:#cfd5e1}
+.cv .body p{margin:0 0 10px}
+.cv .body ul{margin:0;padding:0;list-style:none}
+.cv .body li{position:relative;padding-left:22px;margin:0 0 10px}
+.cv .body li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--a)}
+.cv .body strong{color:var(--ink);font-weight:600}
+.cv .viz{position:absolute}
+.cv .foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:13px;color:#6f7889}
+.cv .foot .v{color:var(--P3)}
+.lay-full .viz{left:72px;right:72px;top:236px;bottom:62px}
+.lay-split .txt{right:auto;width:480px}
+.lay-split h1{font-size:40px}
+.lay-split .viz{left:588px;right:56px;top:56px;bottom:56px}
+.lay-title{background:radial-gradient(900px 600px at 80% 20%,rgba(77,141,255,.22),transparent 60%),radial-gradient(800px 600px at 10% 110%,rgba(47,209,123,.16),transparent 60%),var(--stage)}
+.lay-title .txt{top:200px}
+.lay-title h1{font-size:112px;line-height:1;letter-spacing:-.035em}
+.lay-title .body{font:500 36px Outfit;color:#cfd5e1;margin-top:22px}
+.lay-title .kick{font-size:20px;color:var(--dim)}
+.lay-title .kick::before{background:var(--dim)}
+.bars4{position:absolute;left:72px;bottom:72px;display:flex;gap:10px}
+.bars4 i{width:72px;height:8px;border-radius:4px}
+.lay-statement .txt{top:220px}
+.lay-statement h1{font-size:76px;line-height:1.04;letter-spacing:-.03em;max-width:1050px}
+.lay-statement .body{font-size:26px;max-width:860px;margin-top:26px}
+
+/* viz atoms */
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.25}
+.acc{color:var(--a)}
+.fill{position:absolute;inset:0}
+.row{display:flex;gap:16px}
+.lbl{font-size:14px;color:var(--dim)}
+.big{font:700 64px/1 Outfit;letter-spacing:-.02em}
+.cv .deeper{position:absolute;right:72px;bottom:16px;display:flex;align-items:center;gap:8px;font:600 13px Inter;color:var(--dim)}
+.cv .deeper .pf{font:700 14px Inter;color:#0a0c10;background:var(--a);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.cv .deeper .pf:hover{filter:brightness(1.15)}
+.cv .foot{right:auto}
